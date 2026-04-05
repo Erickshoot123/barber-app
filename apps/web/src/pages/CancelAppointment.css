@@ -1,0 +1,109 @@
+.cancel-shell {
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  background: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cancel-card {
+  width: min(480px, 100%);
+  background: #111111;
+  border: 1px solid #222222;
+  border-radius: 1rem;
+  padding: 2rem;
+  color: #ffffff;
+  box-shadow: 0 20px 65px rgba(0, 0, 0, 0.5);
+}
+
+.cancel-card h1 {
+  margin: 0 0 1rem;
+  color: #ffffff;
+  font-size: 2rem;
+}
+
+.cancel-description {
+  margin: 0 0 1.25rem;
+  color: #aaaaaa;
+}
+
+.cancel-summary {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.cancel-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #222222;
+  padding-bottom: 0.75rem;
+  color: #aaaaaa;
+}
+
+.cancel-row span {
+  color: #aaaaaa;
+}
+
+.cancel-row strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.cancel-message {
+  border-radius: 0.75rem;
+  padding: 1rem 1rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.cancel-message-error {
+  background: rgba(231, 76, 60, 0.18);
+  color: #f5b5b0;
+  border: 1px solid #63181f;
+}
+
+.cancel-message-success {
+  background: rgba(200, 169, 110, 0.16);
+  color: #ffffff;
+  border: 1px solid #C8A96E;
+}
+
+.cancel-confirmation {
+  border-top: 1px solid #222222;
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+.cancel-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1.1rem;
+  border: none;
+}
+
+.button-primary {
+  background: #C8A96E;
+  color: #000000;
+}
+
+.button-secondary {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #444444;
+}
+
+.button-danger {
+  background: #e74c3c;
+  color: #ffffff;
+}

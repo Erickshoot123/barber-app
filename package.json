@@ -1,0 +1,17 @@
+{
+  "name": "barber-app",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Monorepo para app de barberia (web admin)",
+  "scripts": {
+    "dev:web": "npm run dev --workspace @barber/web",
+    "build:web": "npm run build --workspace @barber/web"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.4"
+  }
+}

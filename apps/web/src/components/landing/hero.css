@@ -1,0 +1,155 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Manrope:wght@500;700;800&display=swap");
+
+:root {
+  --barber-bg: #0f0f0e;
+  --barber-surface: #171614;
+  --barber-gold: #c8a05d;
+  --barber-gold-soft: #e2c78f;
+  --barber-ink: #f8f3e6;
+  --barber-muted: #d4c9b1;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(520px, 86vh, 780px);
+  padding: clamp(2.5rem, 4vw, 4rem) 1.2rem;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  color: var(--barber-ink);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, rgba(10, 10, 10, 0.64), rgba(20, 17, 12, 0.44)),
+    radial-gradient(circle at 88% 20%, rgba(200, 160, 93, 0.32), transparent 46%);
+}
+
+.hero-title,
+.hero-subtitle,
+.hero-kicker,
+.hero-cta {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.34);
+}
+
+.hero-title {
+  color: #f7ede2;
+}
+
+.hero-subtitle {
+  color: #f0e8dd;
+}
+
+.hero-kicker {
+  color: #fcecc7;
+}
+
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: min(780px, 100%);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.hero-kicker {
+  margin: 0 0 0.65rem;
+  color: var(--barber-gold-soft);
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: "Cinzel", "Times New Roman", serif;
+  font-size: clamp(2rem, 3vw + 1rem, 4rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.hero-subtitle {
+  margin: 1.1rem auto 1.7rem;
+  max-width: 62ch;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-size: clamp(1rem, 0.45vw + 0.9rem, 1.2rem);
+  line-height: 1.55;
+  color: var(--barber-muted);
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.85rem 1.45rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, var(--barber-gold) 0%, #b38744 100%);
+  color: #17120a;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.hero-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px rgb(0 0 0 / 35%);
+}
+
+.hero-cta:focus-visible {
+  outline: none;
+  border-color: var(--barber-ink);
+  box-shadow: 0 0 0 3px rgb(226 199 143 / 45%);
+}
+
+@media (max-width: 680px) {
+  .hero {
+    min-height: 74vh;
+    background-position: 62% center;
+  }
+}
+
+.landing-root {
+  position: relative;
+  overflow: hidden;
+  background: #0b0a08;
+}
+
+.side-accent {
+  position: fixed;
+  top: 0;
+  width: 12px;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(180deg, rgba(212, 175, 55, 0.18), transparent 45%, rgba(212, 175, 55, 0.04));
+  box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.15);
+}
+
+.side-accent.left {
+  left: 0;
+}
+
+.side-accent.right {
+  right: 0;
+}
+
+.hero {
+  will-change: transform, background-position;
+}
+
+.hero-cta {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+

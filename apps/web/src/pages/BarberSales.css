@@ -1,0 +1,189 @@
+.barber-sales-shell {
+  padding: 1.5rem 1.2rem 2rem;
+  min-height: 100vh;
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+.barber-sales-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.3rem;
+  background: #111111;
+  border: 1px solid #222222;
+  border-radius: 0.75rem;
+}
+
+.barber-sales-header h1 {
+  margin: 0.5rem 0 0;
+  color: #ffffff;
+  font-size: 2rem;
+}
+
+.barber-sales-header p {
+  margin: 0.5rem 0 0;
+  color: #aaaaaa;
+}
+
+.section-tag {
+  margin: 0;
+  color: #C8A96E;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.product-sale-shell {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1.2fr 1fr;
+}
+
+.sale-panel,
+.product-table-card {
+  background: #111111;
+  border: 1px solid #222222;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+
+.sale-panel label,
+.product-table-card h2 {
+  color: #ffffff;
+}
+
+.sale-panel label {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  color: #aaaaaa;
+}
+
+.sale-panel input,
+.sale-panel select {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.5rem;
+  border: 1px solid #333333;
+  background: #1a1a1a;
+  color: #ffffff;
+}
+
+.summary-card {
+  background: #0f0f0f;
+  border: 1px solid #222222;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.summary-card p {
+  margin: 0;
+  color: #aaaaaa;
+}
+
+.summary-card strong {
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+.button {
+  border-radius: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button-primary {
+  background: #C8A96E;
+  color: #000000;
+  border: none;
+}
+
+.button-secondary {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #444444;
+}
+
+.button-tertiary {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  border: 1px solid #444444;
+}
+
+.product-table-card h2 {
+  margin: 0;
+  color: #C8A96E;
+}
+
+.product-table-card p {
+  margin: 0.5rem 0 1rem;
+  color: #aaaaaa;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.sales-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sales-table th,
+.sales-table td {
+  padding: 0.75rem 0;
+  text-align: left;
+  border-bottom: 1px solid #333333;
+}
+
+.sales-table th {
+  color: #C8A96E;
+  font-weight: 700;
+}
+
+.sales-table td {
+  color: #ffffff;
+  padding-right: 1rem;
+}
+
+.cell-centered {
+  text-align: center;
+  padding: 2rem;
+  color: #b0ad96;
+}
+
+.form-error {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(231, 76, 60, 0.18);
+  color: #f8d3d0;
+}
+
+.toast-success {
+  margin: 0.75rem 0 0;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(40, 135, 80, 0.18);
+  color: #daf7d1;
+}
+
+@media (max-width: 900px) {
+  .product-sale-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .barber-sales-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

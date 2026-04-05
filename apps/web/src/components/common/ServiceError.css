@@ -1,0 +1,45 @@
+.service-error-shell {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: linear-gradient(160deg, rgba(10, 10, 12, 0.92), rgba(16, 16, 18, 0.96));
+}
+
+.service-error-card {
+  width: min(540px, 100%);
+  background: rgba(16, 16, 16, 0.95);
+  border: 2px solid #d4af37;
+  border-radius: 1rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  padding: 1.25rem 1.25rem 1.25rem;
+  text-align: center;
+}
+
+.service-error-card h1 {
+  color: #e8d89e;
+  margin-bottom: 0.8rem;
+  font-size: clamp(1.25rem, 2vw, 1.8rem);
+}
+
+.service-error-card p {
+  color: #f5f3e6;
+  line-height: 1.55;
+  margin-bottom: 1rem;
+}
+
+.service-error-card .button {
+  font-weight: 700;
+  padding: 0.6rem 1.1rem;
+  color: #1a1a1a;
+  border: 1px solid rgba(212, 175, 55, 0.8);
+  background: linear-gradient(125deg, #d4af37, #f7d06c);
+  border-radius: 0.55rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.service-error-card .button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(212, 175, 55, 0.35);
+}

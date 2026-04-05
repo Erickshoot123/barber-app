@@ -1,0 +1,152 @@
+/* ============================================================
+   DESIGN SYSTEM: Dark Mode Premium + Gold Accents
+   Brand: Barber Shop Moderno
+   ============================================================ */
+
+:root {
+  /* Primary Colors - Dark Mode */
+  --color-bg-primary: #121212;
+  --color-bg-secondary: #1e1e1e;
+  --color-bg-tertiary: #2a2a2a;
+  --color-surface: #161616;
+  --color-surface-hover: #1d1d1d;
+
+  /* Accent Colors - Gold */
+  --color-gold-primary: #d4af37;
+  --color-gold-light: #e8d89e;
+  --color-gold-dark: #a68c1f;
+
+  /* Text Colors */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #b0b0b0;
+  --color-text-tertiary: #808080;
+
+  /* Semantic Colors */
+  --color-success: #4ade80;
+  --color-error: #ef4444;
+  --color-warning: #f59e0b;
+  --color-info: #3b82f6;
+
+  /* Typography */
+  --font-sans: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Cinzel", "Georgia", serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Line Heights */
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+
+  /* Spacing - 8px grid */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Border Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px rgb(0 0 0 / 0.3);
+  --shadow-xl: 0 20px 25px rgb(0 0 0 / 0.35);
+  --shadow-gold: 0 0 20px rgb(212 175 55 / 0.25);
+
+  /* Z-Index Scale */
+  --z-dropdown: 100;
+  --z-modal-backdrop: 500;
+  --z-modal: 600;
+  --z-tooltip: 1000;
+
+  /* Motion Tokens */
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 500ms;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Button Tokens */
+  --btn-height: 2.5rem;
+  --btn-padding-x: 1.5rem;
+  --btn-padding-y: 0.75rem;
+  --btn-border-radius: 0.75rem;
+  --btn-font-weight: 700;
+
+  /* Input Tokens */
+  --input-height: 2.5rem;
+  --input-padding-x: 1rem;
+  --input-padding-y: 0.75rem;
+  --input-border-radius: 0.5rem;
+
+  /* Card Tokens */
+  --card-padding: 1.5rem;
+  --card-border-radius: 1rem;
+
+  /* Navigation */
+  --nav-height: 64px;
+  --nav-gap: 1rem;
+}
+
+/* Responsive Typography */
+@media (min-width: 768px) {
+  :root {
+    --text-lg: 1.25rem;
+    --text-xl: 1.375rem;
+    --text-2xl: 1.875rem;
+    --text-3xl: 2.25rem;
+    --text-4xl: 3rem;
+  }
+}
+
+/* ============================================================
+   GLOBAL STYLES
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  overflow-x: hidden;
+}

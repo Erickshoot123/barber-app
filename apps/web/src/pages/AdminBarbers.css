@@ -1,0 +1,220 @@
+.barbers-shell {
+  padding: 1.5rem 1.2rem 2rem;
+  min-height: 100vh;
+  color: #f7f2e8;
+}
+
+.barbers-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: 1rem;
+  background: rgba(16, 16, 16, 0.92);
+  border: 1px solid rgba(200, 169, 110, 0.22);
+}
+
+.barbers-header h1 {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.75rem, 2.1vw, 2.5rem);
+}
+
+.section-tag {
+  margin: 0;
+  color: #c8a96e;
+  font-size: 0.84rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.barbers-header p {
+  margin: 0.4rem 0 0;
+  color: #c7b88e;
+}
+
+.barbers-table-shell {
+  border: 1px solid rgba(200, 169, 110, 0.16);
+  border-radius: 1rem;
+  overflow: hidden;
+  background: rgba(10, 10, 10, 0.9);
+}
+
+.table-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid rgba(200, 169, 110, 0.1);
+  color: #d9cca5;
+}
+
+.table-error {
+  color: #f7b0a0;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.barbers-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.barbers-table th,
+.barbers-table td {
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid rgba(200, 169, 110, 0.12);
+  font-size: 0.95rem;
+}
+
+.barbers-table th {
+  text-align: left;
+  color: #e8d89e;
+  font-weight: 700;
+  border-bottom: 2px solid rgba(200, 169, 110, 0.18);
+}
+
+.barbers-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.cell-centered {
+  text-align: center;
+  padding: 2rem;
+  color: #b5ad96;
+}
+
+.action-cell {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.inline-input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(200, 169, 110, 0.3);
+  background: rgba(17, 17, 17, 0.95);
+  color: #f5f3e6;
+}
+
+.toggle-button {
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 169, 110, 0.45);
+  background: rgba(0, 0, 0, 0.55);
+  color: #f7f2e8;
+  cursor: pointer;
+}
+
+.toggle-button.active {
+  background: rgba(200, 169, 110, 0.2);
+  color: #f9f1d8;
+}
+
+.toggle-button.inactive {
+  background: rgba(255, 255, 255, 0.05);
+  color: #d6c39e;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 200;
+}
+
+.modal-card {
+  width: min(700px, 100%);
+  background: linear-gradient(145deg, rgba(16, 16, 16, 0.98), rgba(10, 10, 10, 0.96));
+  border-radius: 1.1rem;
+  border: 1px solid rgba(200, 169, 110, 0.45);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+  padding: 1.4rem 1.35rem;
+}
+
+.modal-card h2 {
+  margin: 0 0 1rem;
+  color: #f6eaca;
+}
+
+.service-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.service-form label {
+  display: grid;
+  gap: 0.4rem;
+  color: #e3d9b8;
+  font-size: 0.93rem;
+}
+
+.service-form input {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(200, 169, 110, 0.24);
+  background: rgba(9, 9, 9, 0.95);
+  color: #f7f2e8;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.form-error {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 0.85rem;
+  background: rgba(204, 60, 60, 0.18);
+  color: #f7c9c9;
+}
+
+.toast {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 250;
+  padding: 0.85rem 1rem;
+  border-radius: 0.8rem;
+  color: #f7f2e8;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.toast-success {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(200, 169, 110, 0.4);
+}
+
+.toast-error {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+@media (max-width: 860px) {
+  .barbers-table {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .barbers-header,
+  .table-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

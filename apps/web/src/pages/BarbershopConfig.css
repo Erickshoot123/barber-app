@@ -1,0 +1,145 @@
+.config-shell {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem 0;
+  color: #f7f2e8;
+}
+
+.config-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: #161616;
+  border: 1px solid rgba(200, 169, 110, 0.18);
+  border-radius: 1rem;
+  padding: 1.75rem;
+}
+
+.config-header .section-tag {
+  margin: 0;
+  color: #c8a96e;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.config-header h1 {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1.75rem, 2vw, 2.25rem);
+}
+
+.config-form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.config-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.config-grid label,
+.working-days-card,
+.form-actions {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.config-grid label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.config-grid input {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid #333;
+  background: #121212;
+  color: #f7f2e8;
+}
+
+.working-days-card {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: #141414;
+  border: 1px solid rgba(200, 169, 110, 0.18);
+}
+
+.working-days-title {
+  margin: 0;
+  font-weight: 700;
+  color: #c8a96e;
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid #333;
+  background: #101010;
+  color: #f7f2e8;
+}
+
+.checkbox-label input {
+  accent-color: #c8a96e;
+}
+
+.field-hint {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #b9b0a0;
+}
+
+.form-error {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 0.85rem;
+  background: #3f1d1d;
+  color: #f3b0a0;
+}
+
+.toast {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 0.85rem;
+  color: #f7f2e8;
+  background: #24331d;
+}
+
+.toast-success {
+  background: #2f2d23;
+  border: 1px solid #c8a96e;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-start;
+}
+
+@media (max-width: 900px) {
+  .config-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .checkbox-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .checkbox-grid {
+    grid-template-columns: 1fr;
+  }
+}

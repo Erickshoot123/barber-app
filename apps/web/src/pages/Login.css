@@ -1,0 +1,100 @@
+.login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #121212 0%, #1e1e1e 100%);
+  padding: var(--space-4);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: var(--space-8);
+  background: var(--color-surface);
+  border: 1px solid rgb(255 255 255 / 0.05);
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.5);
+}
+
+.login-card h1 {
+  margin: 0 0 var(--space-2) 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-4xl);
+  background: linear-gradient(135deg, #ffffff 0%, #d4af37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+}
+
+.login-subtitle {
+  text-align: center;
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--space-8) 0;
+  font-size: var(--text-lg);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.form-group label {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  font-size: var(--text-sm);
+}
+
+.form-group input,
+.form-group select {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 0.03);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--text-base);
+  transition: all var(--duration-base) ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--color-gold-primary);
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: 0 0 0 3px rgb(212 175 55 / 0.1);
+}
+
+.login-button {
+  width: 100%;
+  height: var(--btn-height);
+  background: linear-gradient(135deg, #d4af37 0%, #a68c1f 100%);
+  color: #0a0a0a;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-base);
+  cursor: pointer;
+  transition: all var(--duration-base) ease;
+  margin-top: var(--space-4);
+}
+
+.login-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgb(212 175 55 / 0.3);
+}
+
+.login-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-hint {
+  text-align: center;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+  margin-top: var(--space-6);
+}
