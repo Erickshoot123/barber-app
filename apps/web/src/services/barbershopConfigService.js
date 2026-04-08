@@ -9,7 +9,7 @@ const logError = (message, error) => {
 
 const assertSupabase = () => {
   if (!supabase) {
-    throw new Error("Supabase no está configurado. Configure VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY.");
+    throw new Error("Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.");
   }
 };
 
@@ -23,8 +23,8 @@ export async function getBarbershopConfig() {
     .maybeSingle();
 
   if (error) {
-    logError("Error en getBarbershopConfig", error);
-    throw new Error("No se pudo cargar la configuración de la barbería.");
+    logError("Error in getBarbershopConfig", error);
+    throw new Error("Unable to load barbershop configuration.");
   }
 
   return data || null;
@@ -35,7 +35,7 @@ export async function updateBarbershopConfig(updates) {
 
   const currentConfig = await getBarbershopConfig();
   if (!currentConfig || !currentConfig.id) {
-    throw new Error("No se encontró configuración de barbería para actualizar.");
+    throw new Error("No barbershop configuration found to update.");
   }
 
   const payload = {
@@ -51,8 +51,8 @@ export async function updateBarbershopConfig(updates) {
     .single();
 
   if (error) {
-    logError("Error en updateBarbershopConfig", error);
-    throw new Error("No se pudo actualizar la configuración de la barbería.");
+    logError("Error in updateBarbershopConfig", error);
+    throw new Error("Unable to update barbershop configuration.");
   }
 
   return data;

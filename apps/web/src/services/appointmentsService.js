@@ -9,7 +9,7 @@ const logError = (message, error) => {
 
 const assertSupabase = () => {
   if (!supabase) {
-    throw new Error("Supabase no está configurado. Configure VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY.");
+    throw new Error("Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.");
   }
 };
 
@@ -24,12 +24,12 @@ export async function getServicesCatalog() {
     .order("name", { ascending: true });
 
   if (error) {
-    logError("Error en getServicesCatalog", error);
-    throw new Error("No se pudo cargar el catálogo de servicios. Intenta nuevamente más tarde.");
+    logError("Error in getServicesCatalog", error);
+    throw new Error("Unable to load the services catalog. Please try again later.");
   }
 
   if (!data || data.length === 0) {
-    throw new Error("No hay servicios disponibles en este momento.");
+    throw new Error("No services are available at this time.");
   }
 
   return data.map((service) => ({
@@ -54,17 +54,17 @@ export async function getBarbersCatalog() {
     .order("id", { ascending: true });
 
   if (error) {
-    logError("Error en getBarbersCatalog", error);
-    throw new Error("No se pudo cargar el catálogo de barberos. Intenta nuevamente más tarde.");
+    logError("Error in getBarbersCatalog", error);
+    throw new Error("Unable to load the barbers catalog. Please try again later.");
   }
 
   if (!data || data.length === 0) {
-    throw new Error("No hay barberos disponibles en este momento.");
+    throw new Error("No barbers are available at this time.");
   }
 
   return data.map((barber) => ({
     id: barber.id,
-    name: barber.name || "Barbero"
+    name: barber.name || "Barber"
   }));
 }
 
@@ -92,17 +92,17 @@ export async function bookAppointment({
   if (rpc.error) {
     logError("Error book_appointment RPC", rpc.error);
     if (rpc.error.message?.includes("Horario ocupado")) {
-      return { success: false, conflict: true, message: "Horario ocupado. Por favor elige otro horario." };
+      return { success: false, conflict: true, message: "Time slot is already booked. Please choose another time." };
     }
     throw rpc.error;
   }
 
   if (!rpc.data) {
-    return { success: false, conflict: true, message: "Horario ocupado. Por favor elige otro horario." };
+    return { success: false, conflict: true, message: "Time slot is already booked. Please choose another time." };
   }
 
   if (!rpc.data.success) {
-    return { success: false, conflict: true, message: rpc.data.message || "Horario ocupado. Por favor elige otro horario." };
+    return { success: false, conflict: true, message: rpc.data.message || "Time slot is already booked. Please choose another time." };
   }
 
   return { success: true, conflict: false, appointmentId: rpc.data.appointment_id };
@@ -123,7 +123,7 @@ export async function getAvailableSlots(barberId, appointmentDate, allSlots = nu
 
   if (error) {
     logError("Error getAvailableSlots", error);
-    throw new Error("No se pudieron cargar los horarios disponibles.");
+    throw new Error("Unable to load available time slots.");
   }
 
   const bookedTimes = (data ?? []).map((item) => item.appointment_time);
@@ -135,27 +135,27 @@ export async function createGuestAppointment(payload) {
 
   const normalizedPhone = String(payload.phone || "").trim().replace(/[\s-()]/g, "");
   if (!E164_PHONE_REGEX.test(normalizedPhone)) {
-    throw new Error("El teléfono debe estar en formato internacional E.164, ej. +5215512345678.");
+    throw new Error("Phone must be in international E.164 format, e.g. +5215512345678.");
   }
 
   if (!payload.customerName?.trim()) {
-    throw new Error("Ingresa el nombre del cliente.");
+    throw new Error("Enter the customer's name.");
   }
 
   if (!payload.customerEmail?.trim()) {
-    throw new Error("Ingresa el correo electrónico del cliente.");
+    throw new Error("Enter the customer's email address.");
   }
 
   if (!payload.barberId) {
-    throw new Error("Selecciona el barbero para la cita.");
+    throw new Error("Select the barber for the appointment.");
   }
 
   if (!payload.serviceId) {
-    throw new Error("Selecciona el servicio para la cita.");
+    throw new Error("Select the service for the appointment.");
   }
 
   if (!payload.date || !payload.time) {
-    throw new Error("Completa la fecha y hora de la cita.");
+    throw new Error("Complete the appointment date and time.");
   }
 
   const { data: conflict, error: conflictError } = await supabase
@@ -170,11 +170,11 @@ export async function createGuestAppointment(payload) {
 
   if (conflictError) {
     logError("Error checking appointment conflict", conflictError);
-    throw new Error("No se pudo validar la disponibilidad del horario. Intenta de nuevo.");
+    throw new Error("Unable to validate time slot availability. Please try again.");
   }
 
   if (conflict?.id) {
-    throw new Error("Este horario ya no está disponible. Por favor elige otro.");
+    throw new Error("This time slot is no longer available. Please choose another.");
   }
 
   const booking = await bookAppointment({
@@ -188,7 +188,7 @@ export async function createGuestAppointment(payload) {
   });
 
   if (!booking.success && booking.conflict) {
-    throw new Error(booking.message || "Horario ocupado. Intenta otro.");
+    throw new Error(booking.message || "Time slot is already booked. Try another.");
   }
 
   const servicePrice = Number(payload.price ?? 0);
@@ -219,8 +219,8 @@ export async function getBarberAppointments(barberId, appointmentDate) {
 
   return (data ?? []).map((appointment) => ({
     ...appointment,
-    serviceName: appointment.services?.name ?? "Servicio",
-    guestName: appointment.guest_customers?.name ?? appointment.customer_name ?? "Cliente",
+    serviceName: appointment.services?.name ?? "Service",
+    guestName: appointment.guest_customers?.name ?? appointment.customer_name ?? "Customer",
     appointmentTime: appointment.appointment_time ?? "-"
   }));
 }
@@ -245,7 +245,7 @@ export async function getAppointmentDetails(appointmentId) {
 
   return {
     ...data,
-    serviceName: data.services?.name ?? "Servicio",
+    serviceName: data.services?.name ?? "Service",
     appointmentTime: data.appointment_time
   };
 }
@@ -278,7 +278,7 @@ export async function getGuestCustomerHistory(customerPhone, excludeAppointmentI
     status: item.status,
     customerName: item.customer_name,
     totalPrice: Number(item.total_price ?? 0),
-    serviceName: item.services?.name ?? "Servicio"
+    serviceName: item.services?.name ?? "Service"
   }));
 
   if (appointmentsHistory.length === 0) {
@@ -304,7 +304,7 @@ export async function getGuestCustomerHistory(customerPhone, excludeAppointmentI
     acc[appointmentId].push({
       quantity: Number(sale.quantity ?? 0),
       totalPrice: Number(sale.total_price ?? 0),
-      productName: sale.products?.name ?? "Producto"
+      productName: sale.products?.name ?? "Product"
     });
     return acc;
   }, {});
@@ -327,6 +327,29 @@ export async function updateAppointmentStatus(appointmentId, status) {
 
   if (error) {
     logError("Error updateAppointmentStatus", error);
+    throw error;
+  }
+
+  return data;
+}
+
+export async function updateAppointmentStatusAdmin(appointmentId, newStatus) {
+  assertSupabase();
+
+  const validStatuses = ["pending", "confirmed", "done", "cancelled"];
+  if (!validStatuses.includes(newStatus)) {
+    throw new Error("Invalid appointment status.");
+  }
+
+  const { data, error } = await supabase
+    .from("appointments")
+    .update({ status: newStatus })
+    .eq("id", appointmentId)
+    .select()
+    .single();
+
+  if (error) {
+    logError("Error updateAppointmentStatusAdmin", error);
     throw error;
   }
 

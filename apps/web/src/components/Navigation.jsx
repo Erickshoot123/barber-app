@@ -8,22 +8,22 @@ import "./Navigation.css";
 gsap.registerPlugin(useGSAP);
 
 const PUBLIC_NAV_ITEMS = [
-  { id: "inicio", label: "Inicio", path: "/" },
-  { id: "agendar", label: "Agendar cita", path: "/citas" }
+  { id: "inicio", label: "Home", path: "/" },
+  { id: "agendar", label: "Book Appointment", path: "/citas" }
 ];
 
 const ADMIN_NAV_ITEMS = [
-  { id: "panel", label: "Panel", path: "/admin" },
-  { id: "reportes", label: "Reportes financieros", path: "/admin/reportes" },
-  { id: "servicios", label: "Servicios", path: "/admin/servicios" },
-  { id: "productos", label: "Productos", path: "/admin/productos" },
-  { id: "barberos", label: "Barberos", path: "/admin/barberos" },
-  { id: "configuracion", label: "Configuración", path: "/admin/configuracion" }
+  { id: "panel", label: "Admin Dashboard", path: "/admin" },
+  { id: "reportes", label: "Financial Reports", path: "/admin/reportes" },
+  { id: "servicios", label: "Services", path: "/admin/servicios" },
+  { id: "productos", label: "Products", path: "/admin/productos" },
+  { id: "barberos", label: "Barbers", path: "/admin/barberos" },
+  { id: "configuracion", label: "Configuration", path: "/admin/configuracion" }
 ];
 
 const BARBER_NAV_ITEMS = [
-  { id: "barber-dashboard", label: "Panel barbero", path: "/barber/dashboard" },
-  { id: "ventas", label: "Ventas POS", path: "/barber/sales" }
+  { id: "barber-dashboard", label: "Barber Dashboard", path: "/barber/dashboard" },
+  { id: "ventas", label: "POS Sales", path: "/barber/sales" }
 ];
 
 export default function Navigation() {
@@ -61,9 +61,9 @@ export default function Navigation() {
     navigate("/", { replace: true });
 
     if (success) {
-      showToast("Sesión cerrada correctamente.", "success");
+      showToast("Logged out successfully.", "success");
     } else {
-      showToast("No se pudo cerrar sesión. Intenta recargar o volver a intentarlo.", "error");
+      showToast("Unable to log out. Please refresh or try again.", "error");
     }
   };
 
@@ -177,7 +177,7 @@ export default function Navigation() {
           type="button"
           className={`hamburger ${isOpen ? "active" : ""}`}
           onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? "Cerrar menu" : "Abrir menu"}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
         >
           <span />
@@ -211,7 +211,7 @@ export default function Navigation() {
                 onClick={handleLogoutClick}
                 disabled={logoutLoading}
               >
-                {logoutLoading ? "Cerrando..." : "Cerrar sesión"}
+                {logoutLoading ? "Logging out..." : "Sign Out"}
               </button>
             ) : (
               <Link
@@ -221,7 +221,7 @@ export default function Navigation() {
                 }`}
                 onClick={handleMenuClose}
               >
-                Acceso administrador
+                Admin Access
               </Link>
             )}
           </div>
@@ -238,7 +238,7 @@ export default function Navigation() {
           type="button"
           className={`nav-backdrop ${isOpen ? "active" : ""}`}
           onClick={handleMenuClose}
-          aria-label="Cerrar menu"
+          aria-label="Close menu"
           tabIndex={isOpen ? 0 : -1}
         />
       </div>

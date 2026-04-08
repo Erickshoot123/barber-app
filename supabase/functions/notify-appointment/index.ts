@@ -11,14 +11,14 @@ serve(async (req) => {
     const date = record.appointment_date
     const time = record.appointment_time
 
-    console.log(`--- NOTIFICACIÓN NUEVA ---`)
-    console.log(`Cliente: ${name}`)
-    console.log(`Teléfono: ${phone}`)
-    console.log(`Fecha/Hora: ${date} a las ${time}`)
+    console.log(`--- NEW NOTIFICATION ---`)
+    console.log(`Customer: ${name}`)
+    console.log(`Phone: ${phone}`)
+    console.log(`Date/Time: ${date} at ${time}`)
 
-    // Respuesta de éxito para Supabase
+    // Success response for Supabase
     return new Response(
-      JSON.stringify({ message: "Datos recibidos correctamente", customer: name }),
+      JSON.stringify({ message: "Data received successfully", customer: name }),
       { headers: { "Content-Type": "application/json" }, status: 200 }
     )
   } catch (error) {

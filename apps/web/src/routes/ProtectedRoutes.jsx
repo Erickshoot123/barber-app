@@ -16,7 +16,7 @@ const LoadingScreen = () => {
         color: "#b0b0b0"
       }}
     >
-      Cargando...
+      Loading...
     </div>
   );
 };
@@ -87,27 +87,9 @@ export function BarberRoute({ children }) {
   return children;
 }
 
-// NUEVA: Ruta exclusiva para Gerentes (si fuera necesario algo que el admin no toque)
-export function ManagerOnlyRoute({ children }) {
-  const { isManager, loading, initialLoading, isAuthenticated } = useAuth();
-  if (isDev) console.log("[ManagerOnlyRoute] state", { isManager, loading, initialLoading, isAuthenticated });
-  if (loading || initialLoading) return <LoadingScreen />;
-  if (!isAuthenticated) {
-    if (isDev) console.log("[ManagerOnlyRoute] redirect to login");
-    return <Navigate to="/login" replace />;
-  }
-  if (!isManager) {
-    if (isDev) console.log("[ManagerOnlyRoute] redirect to home not manager");
-    return <Navigate to="/" replace />;
-  }
-
-  return children;
-}
-
 export function UserRoute({ children }) {
-  // Actualizado: Ahora permitimos entrar a "UserRoute" si es usuario, admin O gerente
-  const { isUser, isAdmin, isManager, loading, initialLoading, isAuthenticated } = useAuth();
-  if (isDev) console.log("[UserRoute] state", { isUser, isAdmin, isManager, loading, initialLoading, isAuthenticated });
+  const { isUser, isAdmin, loading, initialLoading, isAuthenticated } = useAuth();
+  if (isDev) console.log("[UserRoute] state", { isUser, isAdmin, loading, initialLoading, isAuthenticated });
 
   if (loading || initialLoading) return <LoadingScreen />;
   if (!isAuthenticated) {
@@ -115,8 +97,7 @@ export function UserRoute({ children }) {
     return <Navigate to="/login" replace />;
   }
 
-  // Si no es ninguno de los roles permitidos para ver perfil/citas de usuario
-  if (!isUser && !isAdmin && !isManager) {
+  if (!isUser && !isAdmin) {
     if (isDev) console.log("[UserRoute] redirect to home unauthorized");
     return <Navigate to="/" replace />;
   }

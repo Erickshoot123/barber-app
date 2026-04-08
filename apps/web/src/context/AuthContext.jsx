@@ -190,7 +190,7 @@ export const AuthProvider = ({ children }) => {
             setLoading(false);
             setInitialLoading(false);
             if (!logoutInProgress.current) {
-              setAuthError("Tu sesión expiró. Inicia sesión de nuevo.");
+              setAuthError("Your session has expired. Please sign in again.");
             }
             return;
           }
@@ -286,15 +286,10 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
-  // --- CAMBIOS PARA EL ROL DE GERENTE ---
   const isAuthenticated = !!user;
   const isAdmin = user?.role === "admin";
-  const isManager = user?.role === "manager"; // Nuevo
   const isBarber = user?.role === "barber";
   const isUser = user?.role === "user";
-  
-  // Helper útil: ¿Es personal administrativo? (Para ver dashboards, etc)
-  const isStaff = isAdmin || isManager; 
 
   const clearAuthError = useCallback(() => setAuthError(""), []);
 
@@ -307,10 +302,8 @@ export const AuthProvider = ({ children }) => {
     clearAuthError,
     isAuthenticated,
     isAdmin,
-    isManager, // Exportado
     isBarber,
     isUser,
-    isStaff,   // Exportado
     login,
     logout
   };

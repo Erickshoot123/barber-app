@@ -45,8 +45,8 @@ export default function Productos() {
       const data = await getProducts();
       setProducts(data);
     } catch (error) {
-      console.error("Error cargando productos:", error);
-      showToast("No se pudo cargar el inventario.", "error");
+      console.error("Error loading products:", error);
+      showToast("Unable to load inventory.", "error");
     } finally {
       setLoading(false);
     }
@@ -81,9 +81,9 @@ export default function Productos() {
   const validateForm = () => {
     if (!form.name.trim()) return "El nombre es obligatorio.";
     const price = parseDecimal(form.price);
-    if (price === null || price <= 0) return "El precio debe ser mayor a 0.";
+    if (price === null || price <= 0) return "Price must be greater than 0.";
     const stock = Number(form.stock);
-    if (Number.isNaN(stock) || stock < 0) return "El stock debe ser un número válido.";
+    if (Number.isNaN(stock) || stock < 0) return "Stock must be a valid number.";
     return "";
   };
 
@@ -116,18 +116,18 @@ export default function Productos() {
 
       if (currentProduct) {
         await updateProduct(currentProduct.id, payload);
-        showToast("Producto actualizado correctamente.", "success");
+        showToast("Product updated successfully.", "success");
       } else {
         await createProduct(payload);
-        showToast("Producto creado correctamente.", "success");
+        showToast("Product created successfully.", "success");
       }
 
       setShowForm(false);
       await loadProducts();
     } catch (error) {
-      console.error("Error guardando producto:", error);
-      setErrorMessage(error.message || "No se pudo guardar el producto.");
-      showToast("Error al guardar producto.", "error");
+      console.error("Error saving product:", error);
+      setErrorMessage(error.message || "Unable to save the product.");
+      showToast("Error saving product.", "error");
     } finally {
       setSubmitting(false);
     }
@@ -142,12 +142,12 @@ export default function Productos() {
     setSubmitting(true);
     try {
       await deleteProduct(deleteTarget.id);
-      showToast("Producto eliminado.", "success");
+      showToast("Product deleted.", "success");
       setDeleteTarget(null);
       await loadProducts();
     } catch (error) {
-      console.error("Error eliminando producto:", error);
-      showToast("No se pudo eliminar producto.", "error");
+      console.error("Error deleting product:", error);
+      showToast("Unable to delete product.", "error");
     } finally {
       setSubmitting(false);
     }
@@ -157,11 +157,11 @@ export default function Productos() {
     <section className="service-manager-shell">
       <header className="service-manager-header">
         <div>
-          <h1>Inventario de Productos</h1>
-          <p>Control total de stock, precios e imágenes para productos POS.</p>
+          <h1>Product Inventory</h1>
+          <p>Full control of stock, prices, and images for POS products.</p>
         </div>
         <button className="button button-primary" onClick={openNewProduct}>
-          Nuevo producto
+          New Product
         </button>
       </header>
 
@@ -169,24 +169,24 @@ export default function Productos() {
         <table className="services-table">
           <thead>
             <tr>
-              <th>Producto</th>
-              <th>Precio</th>
+              <th>Product</th>
+              <th>Price</th>
               <th>Stock</th>
-              <th>Estado</th>
-              <th>Acciones</th>
+              <th>Status</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody>
             {loading ? (
               <tr>
                 <td colSpan="5" className="cell-centered">
-                  Cargando inventario...
+                  Loading inventory...
                 </td>
               </tr>
             ) : products.length === 0 ? (
               <tr>
                 <td colSpan="5" className="cell-centered">
-                  No hay productos registrados.
+                  No products registered.
                 </td>
               </tr>
             ) : (
@@ -201,7 +201,7 @@ export default function Productos() {
                       )}
                       <div>
                         <strong>{product.name}</strong>
-                        <p>{product.description || "Sin descripción"}</p>
+                        <p>{product.description || "No description"}</p>
                       </div>
                     </div>
                   </td>
@@ -213,15 +213,15 @@ export default function Productos() {
                   </td>
                   <td>
                     <span className={`status-pill ${product.is_active ? "active" : "inactive"}`}>
-                      {product.is_active ? "Activo" : "Inactivo"}
+                      {product.is_active ? "Active" : "Inactive"}
                     </span>
                   </td>
                   <td className="action-cell">
                     <button className="button button-tertiary" onClick={() => openEditProduct(product)}>
-                      Editar
+                      Edit
                     </button>
                     <button className="button button-danger" onClick={() => confirmDelete(product)}>
-                      Eliminar
+                      Delete
                     </button>
                   </td>
                 </tr>
@@ -234,31 +234,31 @@ export default function Productos() {
       {showForm && (
         <div className="modal-backdrop" role="dialog" aria-modal="true">
           <div className="modal-card product-modal">
-            <h2>{currentProduct ? "Editar producto" : "Nuevo producto"}</h2>
+            <h2>{currentProduct ? "Edit product" : "New product"}</h2>
             <form onSubmit={handleSubmit} className="service-form">
               <label>
-                Nombre
+                Name
                 <input
                   type="text"
                   value={form.name}
                   onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
-                  placeholder="Ej. Cera moldeadora"
+                  placeholder="e.g. Styling wax"
                   required
                 />
               </label>
 
               <label>
-                Descripción
+                Description
                 <textarea
                   rows="2"
                   value={form.description}
                   onChange={(e) => setForm((prev) => ({ ...prev, description: e.target.value }))}
-                  placeholder="Opcional"
+                  placeholder="Optional"
                 />
               </label>
 
               <label>
-                Precio
+                Price
                 <input
                   type="number"
                   step="0.01"
@@ -282,17 +282,17 @@ export default function Productos() {
               </label>
 
               <label>
-                Categoría
+                Category
                 <input
                   type="text"
                   value={form.category}
                   onChange={(e) => setForm((prev) => ({ ...prev, category: e.target.value }))}
-                  placeholder="Cera / Gel / Mascarilla"
+                  placeholder="Wax / Gel / Mask"
                 />
               </label>
 
               <label>
-                Imagen
+                Image
                 <input
                   type="file"
                   accept="image/*"
@@ -306,17 +306,17 @@ export default function Productos() {
                   checked={form.isActive}
                   onChange={(e) => setForm((prev) => ({ ...prev, isActive: e.target.checked }))}
                 />
-                Activo
+                Active
               </label>
 
               {errorMessage && <p className="form-error">{errorMessage}</p>}
 
               <div className="modal-actions">
                 <button type="button" className="button button-secondary" onClick={() => setShowForm(false)}>
-                  Cancelar
+                  Cancel
                 </button>
                 <button type="submit" className="button button-primary" disabled={submitting}>
-                  {submitting ? "Guardando..." : currentProduct ? "Actualizar" : "Crear"}
+                  {submitting ? "Saving..." : currentProduct ? "Update" : "Create"}
                 </button>
               </div>
             </form>
@@ -327,16 +327,16 @@ export default function Productos() {
       {deleteTarget && (
         <div className="modal-backdrop" role="alertdialog" aria-modal="true">
           <div className="modal-card">
-            <h2>Eliminar producto</h2>
+            <h2>Delete product</h2>
             <p>
-              Estás a punto de eliminar <strong>{deleteTarget.name}</strong>. Esta acción no se puede deshacer.
+              You are about to delete <strong>{deleteTarget.name}</strong>. This action cannot be undone.
             </p>
             <div className="modal-actions">
               <button className="button button-secondary" onClick={() => setDeleteTarget(null)}>
-                Cancelar
+                Cancel
               </button>
               <button className="button button-danger" onClick={handleDelete} disabled={submitting}>
-                {submitting ? "Eliminando..." : "Eliminar"}
+                {submitting ? "Deleting..." : "Delete"}
               </button>
             </div>
           </div>

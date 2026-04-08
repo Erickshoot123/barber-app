@@ -9,7 +9,7 @@ const logError = (message, error) => {
 
 const assertSupabase = () => {
   if (!supabase) {
-    throw new Error("Supabase no está configurado. Configure VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY.");
+    throw new Error("Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.");
   }
 };
 
@@ -27,8 +27,8 @@ export async function getAppointmentByToken(token) {
     .maybeSingle();
 
   if (error) {
-    logError("Error en getAppointmentByToken", error);
-    throw new Error("No se pudo consultar la cita.");
+    logError("Error in getAppointmentByToken", error);
+    throw new Error("Unable to query the appointment.");
   }
 
   if (!data) {
@@ -50,7 +50,7 @@ export async function cancelAppointmentByToken(token) {
 
   const appointment = await getAppointmentByToken(token);
   if (!appointment) {
-    throw new Error("Este link de cancelación no es válido o la cita ya fue cancelada.");
+    throw new Error("This cancellation link is invalid or the appointment has already been cancelled.");
   }
 
   const appointmentDateTime = new Date(`${appointment.appointment_date}T${appointment.appointment_time}`);
@@ -59,11 +59,11 @@ export async function cancelAppointmentByToken(token) {
   const diffHours = diffMs / (1000 * 60 * 60);
 
   if (diffMs < 0) {
-    throw new Error("Esta cita ya pasó.");
+    throw new Error("This appointment has already passed.");
   }
 
   if (diffHours < 2) {
-    throw new Error("No es posible cancelar con menos de 2 horas de anticipación.");
+    throw new Error("Cannot cancel less than 2 hours before the appointment.");
   }
 
   const { data, error } = await supabase
@@ -74,8 +74,8 @@ export async function cancelAppointmentByToken(token) {
     .single();
 
   if (error) {
-    logError("Error en cancelAppointmentByToken", error);
-    throw new Error("No se pudo cancelar la cita. Intenta de nuevo más tarde.");
+    logError("Error in cancelAppointmentByToken", error);
+    throw new Error("Unable to cancel the appointment. Please try again later.");
   }
 
   fetch("https://aglkojxywicbqtwwxqlk.supabase.co/functions/v1/send-cancellation-confirmation", {

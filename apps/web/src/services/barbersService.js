@@ -9,7 +9,7 @@ const logError = (message, error) => {
 
 const assertSupabase = () => {
   if (!supabase) {
-    throw new Error("Supabase no está configurado. Configure VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY.");
+    throw new Error("Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.");
   }
 };
 
@@ -22,8 +22,8 @@ export async function getBarbers() {
     .order("name", { ascending: true });
 
   if (error) {
-    logError("Error en getBarbers", error);
-    throw new Error("No se pudo cargar la lista de barberos.");
+    logError("Error in getBarbers", error);
+    throw new Error("Unable to load the barbers list.");
   }
 
   return data ?? [];
@@ -40,8 +40,8 @@ export async function updateBarber(id, updates) {
     .single();
 
   if (error) {
-    logError("Error en updateBarber", error);
-    throw new Error("No se pudo actualizar el barbero.");
+    logError("Error in updateBarber", error);
+    throw new Error("Unable to update the barber.");
   }
 
   return data;
@@ -62,8 +62,8 @@ export async function deleteBarber(id) {
     .single();
 
   if (error) {
-    logError("Error en deleteBarber", error);
-    throw new Error("No se pudo eliminar el barbero.");
+    logError("Error in deleteBarber", error);
+    throw new Error("Unable to delete the barber.");
   }
 
   return data;
@@ -76,12 +76,12 @@ export async function createBarber({ name, email, password }) {
   const accessToken = session?.data?.session?.access_token;
 
   if (!accessToken) {
-    throw new Error("Debes iniciar sesión para crear un barbero.");
+    throw new Error("You must be signed in to create a barber.");
   }
 
   const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.replace(/\/$/, "");
   if (!supabaseUrl) {
-    throw new Error("VITE_SUPABASE_URL no está configurado.");
+    throw new Error("VITE_SUPABASE_URL is not configured.");
   }
 
   const response = await fetch(`${supabaseUrl}/functions/v1/create-barber`, {
@@ -96,7 +96,7 @@ export async function createBarber({ name, email, password }) {
   const result = await response.json();
 
   if (!response.ok || result?.error) {
-    throw new Error(result?.error || "No se pudo crear el barbero.");
+    throw new Error(result?.error || "Unable to create the barber.");
   }
 
   return result;

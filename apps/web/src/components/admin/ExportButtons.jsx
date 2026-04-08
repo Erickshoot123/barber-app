@@ -6,7 +6,7 @@ import autoTable from "jspdf-autotable"; // Importa la función directamente
 const ExportButtons = ({ data = [], reportName = "Reporte_Financiero" }) => {
   const exportToCSV = () => {
     if (!data?.length) return;
-    const headers = ["Fecha", "Cliente", "Servicio", "Barbero", "Precio"];
+    const headers = ["Date", "Customer", "Service", "Barber", "Price"];
     const rows = data.map((item) => [
       item.appointmentDate || item.created_at || "",
       item.customerName || item.customer_name || "",
@@ -31,9 +31,9 @@ const ExportButtons = ({ data = [], reportName = "Reporte_Financiero" }) => {
     const doc = new jsPDF({ unit: "pt", format: "a4" });
     doc.setFontSize(16);
     doc.setTextColor("#e8d89e");
-    doc.text("Premium Barber - Reporte de Ventas", 40, 45);
+    doc.text("Premium Barber - Sales Report", 40, 45);
     doc.setFontSize(10);
-    const cols = ["Fecha", "Cliente", "Servicio", "Monto"];
+    const cols = ["Date", "Customer", "Service", "Amount"];
     const rows = data.map((item) => [
       new Date(item.appointmentDate || item.created_at || new Date()).toLocaleDateString(),
       item.customerName || item.customer_name || "",

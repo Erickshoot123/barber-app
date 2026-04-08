@@ -41,13 +41,13 @@ export default function BookingWizard() {
   const { config, loading: configLoading, error: configError } = useBarbershopConfig();
 
   const WORKING_DAYS_LABELS = {
-    0: "Domingo",
-    1: "Lunes",
-    2: "Martes",
-    3: "Miércoles",
-    4: "Jueves",
-    5: "Viernes",
-    6: "Sábado"
+    0: "Sunday",
+    1: "Monday",
+    2: "Tuesday",
+    3: "Wednesday",
+    4: "Thursday",
+    5: "Friday",
+    6: "Saturday"
   };
 
   const formatTimeValue = (timeValue) => {
@@ -89,7 +89,7 @@ export default function BookingWizard() {
   const handleDateChange = (event) => {
     const nextDate = event.target.value;
     if (nextDate && !isDateAllowed(nextDate)) {
-      setDateError("La barbería no trabaja ese día. Elige otra fecha.");
+      setDateError("The barbershop is closed that day. Please choose another date.");
       setForm((previous) => ({ ...previous, date: "", time: "" }));
       return;
     }
@@ -100,7 +100,7 @@ export default function BookingWizard() {
 
   useEffect(() => {
     if (form.date && !isDateAllowed(form.date)) {
-      setDateError("La barbería no trabaja ese día. Elige otra fecha.");
+      setDateError("The barbershop is closed that day. Please choose another date.");
       setForm((previous) => ({ ...previous, date: "", time: "" }));
     }
   }, [config, form.date]);
@@ -119,7 +119,7 @@ export default function BookingWizard() {
       } catch (error) {
         console.error("BookingWizard load error:", error);
         setHasServiceError(true);
-        setErrorMessage(error?.message || "Error en servicio de citas.");
+        setErrorMessage(error?.message || "Appointment service error. Please try again later.");
         setServices([]);
         setBarbers([]);
       }
@@ -179,14 +179,14 @@ export default function BookingWizard() {
 
       if (!isDateAllowed(form.date)) {
         setAvailableSlots([]);
-        setSlotsError("La fecha seleccionada no está disponible.");
+        setSlotsError("The selected date is not available.");
         return;
       }
 
       const generatedSlots = createSlotsFromConfig(config);
       if (generatedSlots.length === 0) {
         setAvailableSlots([]);
-        setSlotsError("No se pudo generar el horario de la barbería.");
+        setSlotsError("Unable to generate the barbershop schedule.");
         return;
       }
 
@@ -198,8 +198,8 @@ export default function BookingWizard() {
         const slots = await getAvailableSlots(form.barberId, form.date, generatedSlots);
         setAvailableSlots(slots.length > 0 ? slots : []);
       } catch (error) {
-        console.error("Error cargando horarios disponibles:", error);
-        setSlotsError("No se pudieron cargar los horarios disponibles.");
+        console.error("Error loading available slots:", error);
+        setSlotsError("Unable to load available timeslots.");
         setAvailableSlots([]);
       } finally {
         setSlotsLoading(false);
@@ -230,11 +230,11 @@ export default function BookingWizard() {
       });
 
       setConfirmation(createdAppointment);
-      setSuccessMessage("¡Listo! Se ha guardado la reserva y recibirás un correo de confirmación en breve.");
+      setSuccessMessage("Done! Your booking is saved and you will receive a confirmation email shortly.");
       setStep(4);
     } catch (error) {
       console.error(error);
-      setErrorMessage(error.message || "No se pudo registrar la cita.");
+      setErrorMessage(error.message || "Unable to complete the booking. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -253,56 +253,56 @@ export default function BookingWizard() {
   return (
     <section className="landing-section" id="booking-section" aria-labelledby="booking-heading">
       <div className="section-header">
-        <p className="section-tag">Agendar Cita</p>
-        <h2 id="booking-heading">Reserva en 3 pasos</h2>
-        <p>Un flujo corto para que el cliente confirme en menos de un minuto.</p>
+        <p className="section-tag">Book Appointment</p>
+        <h2 id="booking-heading">Book in 3 steps</h2>
+        <p>A short flow so customers can confirm in less than a minute.</p>
       </div>
 
       <div className="wizard-shell">
-        <ol className="wizard-steps" aria-label="Progreso de reserva">
-          <li data-active={step === 1 || undefined}>1. Cliente</li>
-          <li data-active={step === 2 || undefined}>2. Servicio</li>
-          <li data-active={step === 3 || undefined}>3. Agenda</li>
-          <li data-active={step === 4 || undefined}>4. Confirmacion</li>
+        <ol className="wizard-steps" aria-label="Booking progress">
+          <li data-active={step === 1 || undefined}>1. Customer</li>
+          <li data-active={step === 2 || undefined}>2. Service</li>
+          <li data-active={step === 3 || undefined}>3. Schedule</li>
+          <li data-active={step === 4 || undefined}>4. Confirmation</li>
         </ol>
 
         {step === 1 && (
           <fieldset className="wizard-panel">
-            <legend>Identificacion rapida</legend>
+            <legend>Quick identification</legend>
             <div className="form-grid">
               <label>
-                Nombre
+                Name
                 <input
                   type="text"
                   value={form.customerName}
-                  placeholder="Ej. Erick"
+                  placeholder="e.g. Erick"
                   onChange={(event) => updateField("customerName", event.target.value)}
                 />
               </label>
 
               <label>
-                Correo electrónico
+                Email
                 <input
                   type="email"
                   value={form.customerEmail}
-                  placeholder="Ej. correo@dominio.com"
+                  placeholder="e.g. name@example.com"
                   onChange={(event) => updateField("customerEmail", event.target.value)}
                 />
                 {!isEmailValid && form.customerEmail.trim() ? (
-                  <span className="field-hint error">Ingresa un correo válido.</span>
+                  <span className="field-hint error">Please enter a valid email.</span>
                 ) : null}
               </label>
 
               <label>
-                Telefono
+                Phone
                 <input
                   type="tel"
                   value={form.customerPhone}
-                  placeholder="Ej. +5215512345678"
+                  placeholder="e.g. +5215512345678"
                   onChange={(event) => updateField("customerPhone", event.target.value)}
                 />
                 {!isPhoneValid && form.customerPhone.trim() ? (
-                  <span className="field-hint error">El teléfono debe estar en formato E.164, ej. +5215512345678</span>
+                  <span className="field-hint error">Phone must be in E.164 format, e.g. +5215512345678</span>
                 ) : null}
               </label>
             </div>
@@ -311,7 +311,7 @@ export default function BookingWizard() {
 
         {step === 2 && (
           <fieldset className="wizard-panel">
-            <legend>Selecciona servicio y barbero</legend>
+            <legend>Select service and barber</legend>
             <div className="option-grid">
               {services.map((service) => (
                 <button
@@ -344,10 +344,10 @@ export default function BookingWizard() {
 
         {step === 3 && (
           <fieldset className="wizard-panel">
-            <legend>Define fecha y hora</legend>
+            <legend>Choose date and time</legend>
             <div className="form-grid">
               <label>
-                Fecha
+                Date
                 <input
                   type="date"
                   value={form.date}
@@ -358,13 +358,13 @@ export default function BookingWizard() {
               </label>
 
               <label>
-                Horario disponible
+                Available time
                 <select
                   value={form.time}
                   onChange={(event) => updateField("time", event.target.value)}
                   disabled={slotsLoading || availableSlots.length === 0 || !!dateError || configLoading}
                 >
-                  <option value="">Selecciona una hora</option>
+                  <option value="">Select a time</option>
                   {availableSlots.map((time) => (
                     <option key={time} value={time}>
                       {time}
@@ -374,16 +374,16 @@ export default function BookingWizard() {
               </label>
             </div>
             {configLoading ? (
-              <p style={{ marginTop: "1rem", color: "#666" }}>Cargando configuración de la barbería...</p>
+              <p style={{ marginTop: "1rem", color: "#666" }}>Loading barbershop configuration...</p>
             ) : slotsLoading ? (
-              <p style={{ marginTop: "1rem", color: "#666" }}>Cargando disponibilidad...</p>
+              <p style={{ marginTop: "1rem", color: "#666" }}>Loading availability...</p>
             ) : availableSlots.length === 0 ? (
-              <p style={{ marginTop: "1rem", color: "#c0392b" }}>No hay horarios disponibles para esta fecha.</p>
+              <p style={{ marginTop: "1rem", color: "#c0392b" }}>No available times for this date.</p>
             ) : null}
             {slotsError ? <p style={{ marginTop: "1rem", color: "#c0392b" }}>{slotsError}</p> : null}
             {config && Array.isArray(config.working_days) ? (
               <p style={{ marginTop: "1rem", color: "#999" }}>
-                Días de atención: {config.working_days.map((day) => WORKING_DAYS_LABELS[day]).join(", ")}.
+                Working days: {config.working_days.map((day) => WORKING_DAYS_LABELS[day]).join(", ")}.
               </p>
             ) : null}
           </fieldset>
@@ -391,21 +391,21 @@ export default function BookingWizard() {
 
         {step === 4 && (
           <section className="wizard-panel" aria-live="polite">
-            <h3>Reserva confirmada</h3>
+            <h3>Booking confirmed</h3>
             <p>
-              <strong>Cliente:</strong> {form.customerName}
+              <strong>Customer:</strong> {form.customerName}
             </p>
             <p>
-              <strong>Telefono:</strong> {form.customerPhone}
+              <strong>Phone:</strong> {form.customerPhone}
             </p>
             <p>
-              <strong>Servicio:</strong> {selectedService?.name || "Servicio"}
+              <strong>Service:</strong> {selectedService?.name || "Service"}
             </p>
             <p>
-              <strong>Barbero:</strong> {selectedBarber?.name || "Por asignar"}
+              <strong>Barber:</strong> {selectedBarber?.name || "TBA"}
             </p>
             <p>
-              <strong>Fecha:</strong> {confirmation?.appointmentDate || form.date} a las{" "}
+              <strong>Date:</strong> {confirmation?.appointmentDate || form.date} at{" "}
               {confirmation?.appointmentTime || form.time}
             </p>
             <p>
@@ -413,7 +413,7 @@ export default function BookingWizard() {
             </p>
             {successMessage ? <p className="confirmation-note">{successMessage}</p> : null}
             <button type="button" className="reset-button" onClick={resetWizard}>
-              Crear otra reserva
+              Create another booking
             </button>
           </section>
         )}
@@ -422,7 +422,7 @@ export default function BookingWizard() {
 
         <div className="wizard-actions">
           <button type="button" onClick={() => setStep((previous) => Math.max(previous - 1, 1))}>
-            Volver
+            Back
           </button>
           {step < 3 ? (
             <button
@@ -431,7 +431,7 @@ export default function BookingWizard() {
               onClick={() => setStep((previous) => Math.min(previous + 1, 4))}
               disabled={!canContinue}
             >
-              Continuar
+              Continue
             </button>
           ) : null}
           {step === 3 ? (
@@ -441,7 +441,7 @@ export default function BookingWizard() {
               onClick={handleConfirmAppointment}
               disabled={!canContinue || submitting}
             >
-              {submitting ? "Guardando..." : "Confirmar cita"}
+              {submitting ? "Saving..." : "Confirm Appointment"}
             </button>
           ) : null}
         </div>

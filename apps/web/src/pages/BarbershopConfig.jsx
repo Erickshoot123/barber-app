@@ -4,13 +4,13 @@ import { updateBarbershopConfig } from "../services/barbershopConfigService";
 import "./BarbershopConfig.css";
 
 const WORKING_DAYS = [
-  { value: 1, label: "Lunes" },
-  { value: 2, label: "Martes" },
-  { value: 3, label: "Miércoles" },
-  { value: 4, label: "Jueves" },
-  { value: 5, label: "Viernes" },
-  { value: 6, label: "Sábado" },
-  { value: 0, label: "Domingo" }
+  { value: 1, label: "Monday" },
+  { value: 2, label: "Tuesday" },
+  { value: 3, label: "Wednesday" },
+  { value: 4, label: "Thursday" },
+  { value: 5, label: "Friday" },
+  { value: 6, label: "Saturday" },
+  { value: 0, label: "Sunday" }
 ];
 
 const initialForm = {
@@ -71,37 +71,37 @@ export default function BarbershopConfig() {
     setStatusMessage("");
 
     if (!form.name.trim()) {
-      setErrorMessage("El nombre de la barbería es obligatorio.");
+      setErrorMessage("Barbershop name is required.");
       return;
     }
 
     if (!form.address.trim()) {
-      setErrorMessage("La dirección es obligatoria.");
+      setErrorMessage("Address is required.");
       return;
     }
 
     if (!form.phone.trim()) {
-      setErrorMessage("El teléfono es obligatorio.");
+      setErrorMessage("Phone is required.");
       return;
     }
 
     if (!form.email.trim()) {
-      setErrorMessage("El email de contacto es obligatorio.");
+      setErrorMessage("Contact email is required.");
       return;
     }
 
     if (!form.openTime || !form.closeTime) {
-      setErrorMessage("Debes definir horario de apertura y cierre.");
+      setErrorMessage("You must set opening and closing times.");
       return;
     }
 
     if (Number(form.slotDurationMinutes) < 30 || Number(form.slotDurationMinutes) > 180) {
-      setErrorMessage("La duración de la cita debe ser entre 30 y 180 minutos.");
+      setErrorMessage("Appointment duration must be between 30 and 180 minutes.");
       return;
     }
 
     if (form.workingDays.length === 0) {
-      setErrorMessage("Selecciona al menos un día laboral.");
+      setErrorMessage("Select at least one working day.");
       return;
     }
 
@@ -119,11 +119,11 @@ export default function BarbershopConfig() {
         working_days: form.workingDays
       });
 
-      setStatusMessage("Configuración guardada correctamente.");
+      setStatusMessage("Configuration saved successfully.");
       refresh();
     } catch (saveError) {
-      console.error("Error guardando configuración:", saveError);
-      setErrorMessage(saveError?.message || "No se pudo guardar la configuración.");
+      console.error("Error saving configuration:", saveError);
+      setErrorMessage(saveError?.message || "Unable to save configuration.");
     } finally {
       setSubmitting(false);
     }
@@ -133,16 +133,16 @@ export default function BarbershopConfig() {
     <section className="config-shell">
       <header className="config-header">
         <div>
-          <p className="section-tag">Configuración</p>
-          <h1>Configuración de la Barbería</h1>
-          <p>Actualiza los datos, horarios y días de atención.</p>
+          <p className="section-tag">Configuration</p>
+          <h1>Barbershop Configuration</h1>
+          <p>Update shop details, hours, and working days.</p>
         </div>
       </header>
 
       <form className="config-form" onSubmit={handleSubmit}>
         <div className="config-grid">
           <label>
-            Nombre de la barbería
+            Barbershop name
             <input
               type="text"
               value={form.name}
@@ -151,7 +151,7 @@ export default function BarbershopConfig() {
             />
           </label>
           <label>
-            Dirección
+            Address
             <input
               type="text"
               value={form.address}
@@ -160,7 +160,7 @@ export default function BarbershopConfig() {
             />
           </label>
           <label>
-            Teléfono
+            Phone
             <input
               type="tel"
               value={form.phone}
@@ -169,7 +169,7 @@ export default function BarbershopConfig() {
             />
           </label>
           <label>
-            Email de contacto
+            Contact email
             <input
               type="email"
               value={form.email}
@@ -178,7 +178,7 @@ export default function BarbershopConfig() {
             />
           </label>
           <label>
-            Hora de apertura
+            Opening time
             <input
               type="time"
               value={form.openTime}
@@ -187,7 +187,7 @@ export default function BarbershopConfig() {
             />
           </label>
           <label>
-            Hora de cierre
+            Closing time
             <input
               type="time"
               value={form.closeTime}
@@ -196,7 +196,7 @@ export default function BarbershopConfig() {
             />
           </label>
           <label>
-            Duración de cada cita (minutos)
+            Appointment duration (minutes)
             <input
               type="number"
               min="30"
@@ -209,7 +209,7 @@ export default function BarbershopConfig() {
         </div>
 
         <div className="working-days-card">
-          <p className="working-days-title">Días laborales</p>
+          <p className="working-days-title">Working days</p>
           <div className="checkbox-grid">
             {WORKING_DAYS.map((day) => (
               <label key={day.value} className="checkbox-label">
@@ -224,21 +224,21 @@ export default function BarbershopConfig() {
             ))}
           </div>
           {workingDaysLabel ? (
-            <p className="field-hint">Días activos: {workingDaysLabel}</p>
+            <p className="field-hint">Active days: {workingDaysLabel}</p>
           ) : (
-            <p className="field-hint">Selecciona los días en los que la barbería estará abierta.</p>
+            <p className="field-hint">Select the days the barbershop will be open.</p>
           )}
         </div>
 
         {error || !config ? (
-          <p className="form-error">{error || "No se encontró configuración de barbería."}</p>
+          <p className="form-error">{error || "Barbershop configuration not found."}</p>
         ) : null}
         {errorMessage ? <p className="form-error">{errorMessage}</p> : null}
         {statusMessage ? <p className="toast toast-success">{statusMessage}</p> : null}
 
         <div className="form-actions">
           <button className="button button-primary" type="submit" disabled={loading || submitting}>
-            {submitting ? "Guardando..." : "Guardar configuración"}
+            {submitting ? "Saving..." : "Save configuration"}
           </button>
           <button
             className="button button-tertiary"
@@ -246,7 +246,7 @@ export default function BarbershopConfig() {
             onClick={refresh}
             disabled={loading || submitting}
           >
-            Recargar configuración
+            Reload configuration
           </button>
         </div>
       </form>

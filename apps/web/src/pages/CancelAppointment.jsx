@@ -3,23 +3,23 @@ import { useSearchParams } from "react-router-dom";
 import { getAppointmentByToken, cancelAppointmentByToken } from "../services/cancellationService";
 import "./CancelAppointment.css";
 
-const formatDateSpanish = (dateStr) => {
+const formatDateEnglish = (dateStr) => {
   const [year, month, day] = dateStr.split("-");
   const months = [
-    "enero",
-    "febrero",
-    "marzo",
-    "abril",
-    "mayo",
-    "junio",
-    "julio",
-    "agosto",
-    "septiembre",
-    "octubre",
-    "noviembre",
-    "diciembre"
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
   ];
-  return `${parseInt(day, 10)} de ${months[parseInt(month, 10) - 1]} de ${year}`;
+  return `${parseInt(day, 10)} ${months[parseInt(month, 10) - 1]} ${year}`;
 };
 
 const formatTime = (time) => time?.slice(0, 5) ?? time;
@@ -37,7 +37,7 @@ export default function CancelAppointment() {
   useEffect(() => {
     const loadAppointment = async () => {
       if (!token) {
-        setError("Este link de cancelación no es válido o la cita ya fue cancelada.");
+        setError("This cancellation link is invalid or the appointment has already been cancelled.");
         setLoading(false);
         return;
       }
@@ -49,12 +49,12 @@ export default function CancelAppointment() {
       try {
         const data = await getAppointmentByToken(token);
         if (!data) {
-          setError("Este link de cancelación no es válido o la cita ya fue cancelada.");
+          setError("This cancellation link is invalid or the appointment has already been cancelled.");
         } else {
           setAppointment(data);
         }
       } catch (fetchError) {
-        setError(fetchError?.message || "No se pudo cargar la cita.");
+        setError(fetchError?.message || "Unable to load the appointment.");
       } finally {
         setLoading(false);
       }
@@ -72,11 +72,11 @@ export default function CancelAppointment() {
     setError("");
     try {
       await cancelAppointmentByToken(token);
-      setSuccess("Tu cita ha sido cancelada correctamente.");
+      setSuccess("Your appointment has been successfully cancelled.");
       setAppointment(null);
       setConfirming(false);
     } catch (cancelError) {
-      setError(cancelError?.message || "No se pudo cancelar la cita.");
+      setError(cancelError?.message || "Unable to cancel the appointment.");
     } finally {
       setSubmitting(false);
     }
@@ -85,10 +85,10 @@ export default function CancelAppointment() {
   return (
     <section className="cancel-shell">
       <div className="cancel-card">
-        <h1>Cancelar cita</h1>
+        <h1>Cancel appointment</h1>
 
         {loading ? (
-          <p className="cancel-description">Cargando información de tu cita...</p>
+          <p className="cancel-description">Loading your appointment details...</p>
         ) : null}
 
         {!loading && error ? (
@@ -101,26 +101,26 @@ export default function CancelAppointment() {
 
         {!loading && appointment ? (
           <>
-            <p className="cancel-description">Revisa los datos de tu reserva y confirma la cancelación.</p>
+            <p className="cancel-description">Review your booking details and confirm the cancellation.</p>
             <div className="cancel-summary">
               <div className="cancel-row">
-                <span>Cliente</span>
+                <span>Customer</span>
                 <strong>{appointment.guest_name || appointment.customer_name}</strong>
               </div>
               <div className="cancel-row">
-                <span>Servicio</span>
+                <span>Service</span>
                 <strong>{appointment.service_name}</strong>
               </div>
               <div className="cancel-row">
-                <span>Fecha</span>
-                <strong>{formatDateSpanish(appointment.appointment_date)}</strong>
+                <span>Date</span>
+                <strong>{formatDateEnglish(appointment.appointment_date)}</strong>
               </div>
               <div className="cancel-row">
-                <span>Hora</span>
+                <span>Time</span>
                 <strong>{formatTime(appointment.appointment_time)}</strong>
               </div>
               <div className="cancel-row">
-                <span>Barbero</span>
+                <span>Barber</span>
                 <strong>{appointment.barber_name}</strong>
               </div>
               <div className="cancel-row">
@@ -131,19 +131,19 @@ export default function CancelAppointment() {
 
             {confirming ? (
               <div className="cancel-confirmation">
-                <p>¿Estás seguro? Esta acción no se puede deshacer.</p>
+                <p>Are you sure? This action cannot be undone.</p>
                 <div className="cancel-actions">
                   <button type="button" className="button button-secondary" onClick={() => setConfirming(false)} disabled={submitting}>
-                    Volver
+                    Back
                   </button>
                   <button type="button" className="button button-danger" onClick={handleConfirmCancel} disabled={submitting}>
-                    {submitting ? "Cancelando..." : "Confirmar cancelación"}
+                    {submitting ? "Cancelling..." : "Confirm cancellation"}
                   </button>
                 </div>
               </div>
             ) : (
               <button type="button" className="button button-primary" onClick={handleCancelClick} disabled={submitting}>
-                Cancelar mi cita
+                Cancel my appointment
               </button>
             )}
           </>

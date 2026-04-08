@@ -44,8 +44,8 @@ export default function AdminBarbers() {
       const data = await getBarbers();
       setBarbers(data);
     } catch (loadError) {
-      console.error("Error cargando barberos:", loadError);
-      setError(loadError?.message || "No se pudo cargar la lista de barberos.");
+      console.error("Error loading barbers:", loadError);
+      setError(loadError?.message || "Unable to load the barber list.");
     } finally {
       setLoading(false);
     }
@@ -66,20 +66,20 @@ export default function AdminBarbers() {
 
   const handleSaveName = async () => {
     if (!editName.trim()) {
-      showToast("El nombre no puede quedar vacío.", "error");
+      showToast("Name cannot be empty.", "error");
       return;
     }
 
     setSubmitting(true);
     try {
       await updateBarber(editBarberId, { name: editName.trim() });
-      showToast("Nombre actualizado correctamente.");
+      showToast("Name updated successfully.");
       setEditBarberId(null);
       setEditName("");
       await loadBarbers();
     } catch (updateError) {
-      console.error("Error actualizando barbero:", updateError);
-      showToast(updateError?.message || "No se pudo actualizar el barbero.", "error");
+      console.error("Error updating barber:", updateError);
+      showToast(updateError?.message || "Unable to update the barber.", "error");
     } finally {
       setSubmitting(false);
     }
@@ -94,28 +94,28 @@ export default function AdminBarbers() {
     setSubmitting(true);
     try {
       await toggleBarberAvailability(barberId, currentValue);
-      showToast("Disponibilidad actualizada.");
+      showToast("Availability updated.");
       await loadBarbers();
     } catch (toggleError) {
-      console.error("Error cambiando disponibilidad:", toggleError);
-      showToast(toggleError?.message || "No se pudo cambiar la disponibilidad.", "error");
+      console.error("Error updating availability:", toggleError);
+      showToast(toggleError?.message || "Unable to update availability.", "error");
     } finally {
       setSubmitting(false);
     }
   };
 
   const handleDelete = async (barber) => {
-    const confirmed = window.confirm(`Eliminar barbero ${barber.name}? Esta acción no se puede deshacer.`);
+    const confirmed = window.confirm(`Delete barber ${barber.name}? This action cannot be undone.`);
     if (!confirmed) return;
 
     setSubmitting(true);
     try {
       await deleteBarber(barber.id);
-      showToast("Barbero eliminado correctamente.");
+      showToast("Barber deleted successfully.");
       await loadBarbers();
     } catch (deleteError) {
-      console.error("Error eliminando barbero:", deleteError);
-      showToast(deleteError?.message || "No se pudo eliminar el barbero.", "error");
+      console.error("Error deleting barber:", deleteError);
+      showToast(deleteError?.message || "Unable to delete the barber.", "error");
     } finally {
       setSubmitting(false);
     }
@@ -136,12 +136,12 @@ export default function AdminBarbers() {
     setError("");
 
     if (!form.name.trim() || !form.email.trim() || !form.password.trim()) {
-      setError("Todos los campos son obligatorios.");
+      setError("All fields are required.");
       return;
     }
 
     if (form.password.length < 8) {
-      setError("La contraseña debe tener al menos 8 caracteres.");
+      setError("Password must be at least 8 characters.");
       return;
     }
 
@@ -149,12 +149,12 @@ export default function AdminBarbers() {
 
     try {
       await createBarber({ name: form.name.trim(), email: form.email.trim(), password: form.password });
-      showToast("Barbero creado correctamente.");
+      showToast("Barber created successfully.");
       handleCloseModal();
       await loadBarbers();
     } catch (createError) {
-      console.error("Error creando barbero:", createError);
-      setError(createError?.message || "No se pudo crear el barbero.");
+      console.error("Error creating barber:", createError);
+      setError(createError?.message || "Unable to create the barber.");
     } finally {
       setSubmitting(false);
     }
@@ -168,18 +168,18 @@ export default function AdminBarbers() {
     <section className="barbers-shell">
       <header className="barbers-header">
         <div>
-          <p className="section-tag">Administración</p>
-          <h1>Gestión de barberos</h1>
-          <p>Administra la lista de barberos, su disponibilidad y datos de usuario.</p>
+          <p className="section-tag">Administration</p>
+          <h1>Barber Management</h1>
+          <p>Manage barbers, availability, and user details.</p>
         </div>
         <button className="button button-primary" type="button" onClick={handleOpenModal} disabled={submitting}>
-          Agregar barbero
+          Add Barber
         </button>
       </header>
 
       <div className="barbers-table-shell">
         <div className="table-header-row">
-          <span>{barbers.length} barbero(s)</span>
+          <span>{barbers.length} barber(s)</span>
           {error ? <span className="table-error">{error}</span> : null}
         </div>
 
@@ -187,23 +187,23 @@ export default function AdminBarbers() {
           <table className="barbers-table">
             <thead>
               <tr>
-                <th>Nombre</th>
-                <th>Disponible</th>
-                <th>Creado</th>
-                <th>Acciones</th>
+                <th>Name</th>
+                <th>Available</th>
+                <th>Created</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
                   <td colSpan="4" className="cell-centered">
-                    Cargando barberos...
+                    Loading barbers...
                   </td>
                 </tr>
               ) : barbers.length === 0 ? (
                 <tr>
                   <td colSpan="4" className="cell-centered">
-                    No hay barberos registrados.
+                    No barbers registered.
                   </td>
                 </tr>
               ) : (
@@ -229,27 +229,27 @@ export default function AdminBarbers() {
                         onClick={() => handleToggleAvailability(barber.id, barber.is_available)}
                         disabled={submitting}
                       >
-                        {barber.is_available ? "Sí" : "No"}
+                        {barber.is_available ? "Yes" : "No"}
                       </button>
                     </td>
-                    <td>{new Date(barber.created_at).toLocaleDateString("es-MX", { day: "2-digit", month: "2-digit", year: "numeric" })}</td>
+                    <td>{new Date(barber.created_at).toLocaleDateString("en-US", { day: "2-digit", month: "2-digit", year: "numeric" })}</td>
                     <td className="action-cell">
                       {editBarberId === barber.id ? (
                         <>
                           <button className="button button-primary" type="button" onClick={handleSaveName} disabled={submitting}>
-                            Guardar
+                            Save
                           </button>
                           <button className="button button-tertiary" type="button" onClick={handleCancelEdit} disabled={submitting}>
-                            Cancelar
+                            Cancel
                           </button>
                         </>
                       ) : (
                         <>
                           <button className="button button-secondary" type="button" onClick={() => handleEdit(barber)} disabled={submitting}>
-                            Editar
+                            Edit
                           </button>
                           <button className="button button-danger" type="button" onClick={() => handleDelete(barber)} disabled={submitting}>
-                            Eliminar
+                            Delete
                           </button>
                         </>
                       )}
@@ -265,10 +265,10 @@ export default function AdminBarbers() {
       {showModal ? (
         <div className="modal-backdrop" role="dialog" aria-modal="true">
           <div className="modal-card">
-            <h2>Agregar barbero</h2>
+            <h2>Add Barber</h2>
             <form className="service-form" onSubmit={handleSubmitNewBarber}>
               <label>
-                Nombre
+                Name
                 <input
                   type="text"
                   value={form.name}
@@ -286,7 +286,7 @@ export default function AdminBarbers() {
                 />
               </label>
               <label>
-                Contraseña
+                Password
                 <input
                   type="password"
                   value={form.password}
@@ -297,10 +297,10 @@ export default function AdminBarbers() {
               {error ? <p className="form-error">{error}</p> : null}
               <div className="modal-actions">
                 <button className="button button-secondary" type="button" onClick={handleCloseModal} disabled={submitting}>
-                  Cancelar
+                  Cancel
                 </button>
                 <button className="button button-primary" type="submit" disabled={submitting}>
-                  {submitting ? "Guardando..." : "Crear barbero"}
+                  {submitting ? "Saving..." : "Create Barber"}
                 </button>
               </div>
             </form>

@@ -14,7 +14,7 @@ export function useBarbershopConfig() {
       const data = await getBarbershopConfig();
       setConfig(data);
     } catch (fetchError) {
-      setError(fetchError?.message || "No se pudo cargar la configuración de la barbería.");
+      setError(fetchError?.message || "Unable to load barbershop configuration.");
       setConfig(null);
     } finally {
       setLoading(false);

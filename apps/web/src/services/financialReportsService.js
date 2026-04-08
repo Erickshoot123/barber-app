@@ -44,9 +44,9 @@ export async function getTodayAppointmentsChronological() {
     appointmentTime: item.appointment_time,
     status: item.status,
     totalPrice: Number(item.total_price ?? item.services?.price ?? 0),
-    customerName: item.customer_name || "Cliente",
+    customerName: item.customer_name || "Customer",
     customerPhone: item.customer_phone || "-",
-    serviceName: item.services?.name || "Servicio"
+    serviceName: item.services?.name || "Service"
   }));
 }
 
@@ -189,8 +189,8 @@ export async function getBarberPayoutRange(barberId, startDate, endDate) {
 }
 
 export const AVAILABLE_RANGES = [
-  { id: "semanal", label: "Semanal" },
-  { id: "mensual", label: "Mensual" },
-  { id: "semestral", label: "Semestral" },
-  { id: "anual", label: "Anual" }
+  { id: "semanal", label: "Weekly" },
+  { id: "mensual", label: "Monthly" },
+  { id: "semestral", label: "Semiannual" },
+  { id: "anual", label: "Annual" }
 ];

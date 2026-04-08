@@ -25,7 +25,7 @@ export function useBarber() {
       .single();
 
     if (fetchError) {
-      setError(fetchError.message || "No se pudo cargar el perfil de barbero.");
+      setError(fetchError.message || "Unable to load the barber profile.");
       setBarber(null);
     } else {
       setBarber(data ?? null);

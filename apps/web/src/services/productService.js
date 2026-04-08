@@ -82,7 +82,7 @@ export async function getBarberTodaySales(barberId) {
 
   return (data ?? []).map((sale) => ({
     id: sale.id,
-    productName: sale.products?.name ?? "Producto",
+    productName: sale.products?.name ?? "Product",
     quantity: Number(sale.quantity ?? 0),
     totalPrice: Number(sale.total_price ?? 0),
     paymentMethod: sale.payment_method
@@ -150,7 +150,7 @@ export async function createProductSale({ productId, barberId, quantity, totalPr
 
   const currentStock = Number(productData?.stock ?? 0);
   if (currentStock < quantity) {
-    throw new Error("Stock insuficiente para completar la venta.");
+    throw new Error("Insufficient stock to complete the sale.");
   }
 
   const { data, error } = await supabase.from("product_sales").insert([

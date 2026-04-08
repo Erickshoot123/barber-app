@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
-const SUPER_ROLE_ERROR = "No autorizado. Debes usar una sesión de administrador válida.";
+const SUPER_ROLE_ERROR = "Unauthorized. A valid admin session is required.";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -112,7 +112,7 @@ async function handler(req) {
   try {
     payload = await req.json();
   } catch {
-    return buildResponse({ error: "Request body inválido." }, 400);
+    return buildResponse({ error: "Invalid request body." }, 400);
   }
 
   const name = String(payload?.name || "").trim();
@@ -120,7 +120,7 @@ async function handler(req) {
   const password = String(payload?.password || "");
 
   if (!name || !email || !password || password.length < 8) {
-    return buildResponse({ error: "Se requieren nombre, correo y contraseña válida (mínimo 8 caracteres)." }, 400);
+    return buildResponse({ error: "Name, email, and a valid password (minimum 8 characters) are required." }, 400);
   }
 
   const createUserRes = await fetch(`${SUPABASE_URL}/auth/v1/admin/users`, {
@@ -136,7 +136,7 @@ async function handler(req) {
   const createUserJson = await createUserRes.json();
   if (!createUserRes.ok || !createUserJson?.id) {
     console.error("createUser failed", createUserRes.status, createUserJson);
-    return buildResponse({ error: createUserJson?.message || "No se pudo crear el usuario de barbero." }, 500);
+    return buildResponse({ error: createUserJson?.message || "Unable to create the barber user." }, 500);
   }
 
   const newUserId = createUserJson.id;
@@ -155,12 +155,12 @@ async function handler(req) {
   const barberInsertJson = await barberInsertRes.json();
   if (!barberInsertRes.ok || !Array.isArray(barberInsertJson) || !barberInsertJson[0]?.id) {
     console.error("barber insert failed", barberInsertRes.status, barberInsertJson);
-    return buildResponse({ error: barberInsertJson?.message || "No se pudo crear el registro de barbero." }, 500);
+    return buildResponse({ error: barberInsertJson?.message || "Unable to create the barber record." }, 500);
   }
 
   const barberRoleId = await getBarberRoleId();
   if (!barberRoleId) {
-    return buildResponse({ error: "No se encontró el rol de barbero en el sistema." }, 500);
+    return buildResponse({ error: "The barber role was not found in the system." }, 500);
   }
 
   const roleInsertRes = await fetch(`${SUPABASE_URL}/rest/v1/user_roles`, {
@@ -177,7 +177,7 @@ async function handler(req) {
   const roleInsertJson = await roleInsertRes.json();
   if (!roleInsertRes.ok) {
     console.error("user_roles insert failed", roleInsertRes.status, roleInsertJson);
-    return buildResponse({ error: "No se pudo asignar el rol de barbero." }, 500);
+    return buildResponse({ error: "Unable to assign barber role." }, 500);
   }
 
   return buildResponse({ success: true, barber: barberInsertJson[0] });

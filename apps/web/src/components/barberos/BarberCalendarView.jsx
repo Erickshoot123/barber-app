@@ -10,22 +10,22 @@ import { getProductsForSale } from "../../services/productService";
 import { supabase } from "../../services/supabaseClient";
 
 const STATUS_LABELS = {
-  pending: "Pendiente",
-  confirmed: "Confirmada",
-  in_chair: "En silla",
-  completed: "Completada",
+  pending: "Pending",
+  confirmed: "Confirmed",
+  in_chair: "In chair",
+  completed: "Completed",
   no_show: "No show",
-  cancelled: "Cancelada"
+  cancelled: "Cancelled"
 };
 
 const ACTION_LABELS = {
-  pending: "Confirmar",
-  confirmed: "Iniciar corte",
-  in_chair: "Finalizar",
-  no_show: "Marcar no-show"
+  pending: "Confirm",
+  confirmed: "Start service",
+  in_chair: "Finish",
+  no_show: "Mark no-show"
 };
 
-const PAYMENT_METHODS = ["Efectivo", "Terminal", "Otro"];
+const PAYMENT_METHODS = ["Cash", "Card", "Other"];
 
 export default function BarberCalendarView({ barberId }) {
   const navigate = useNavigate();
@@ -57,7 +57,7 @@ export default function BarberCalendarView({ barberId }) {
       setAppointments(appointmentsData);
       setProducts(productList);
     } catch (fetchError) {
-      setError(fetchError.message || "No se pudieron cargar las citas.");
+      setError(fetchError.message || "Unable to load appointments.");
     } finally {
       setLoading(false);
     }
@@ -82,11 +82,11 @@ export default function BarberCalendarView({ barberId }) {
         (payload) => {
           const appointment = payload?.new;
           if (!appointment || appointment.barber_id !== barberId) return;
-          const message = `Nueva cita para ${appointment.appointment_time} con ${appointment.customer_name || "cliente"}.`;
+          const message = `New appointment for ${appointment.appointment_time} with ${appointment.customer_name || "customer"}.`;
           setPushMessage(message);
 
           if (typeof Notification !== "undefined" && Notification.permission === "granted") {
-            new Notification("Nueva cita asignada", {
+            new Notification("New appointment assigned", {
               body: message,
               icon: "/favicon.ico"
             });
@@ -151,10 +151,10 @@ export default function BarberCalendarView({ barberId }) {
     try {
       setLoading(true);
       await updateAppointmentStatus(appointment.id, nextStatus);
-      setActionMessage(`Cita ${STATUS_LABELS[appointment.status]} actualizada a ${STATUS_LABELS[nextStatus]}.`);
+      setActionMessage(`Appointment ${STATUS_LABELS[appointment.status]} updated to ${STATUS_LABELS[nextStatus]}.`);
       await loadData();
     } catch (statusError) {
-      setError(statusError.message || "No se pudo actualizar el estado.");
+      setError(statusError.message || "Unable to update the status.");
     } finally {
       setLoading(false);
     }
@@ -164,10 +164,10 @@ export default function BarberCalendarView({ barberId }) {
     try {
       setLoading(true);
       await updateAppointmentStatus(appointment.id, "no_show");
-      setActionMessage("Se registró No Show y se actualizó la agenda.");
+      setActionMessage("No-show recorded and schedule updated.");
       await loadData();
     } catch (statusError) {
-      setError(statusError.message || "No se pudo marcar no-show.");
+      setError(statusError.message || "Unable to mark no-show.");
     } finally {
       setLoading(false);
     }
@@ -175,7 +175,7 @@ export default function BarberCalendarView({ barberId }) {
 
   const handleShowHistory = async (appointment) => {
     if (!appointment?.customer_phone) {
-      setError("No hay información de contacto para este cliente.");
+      setError("No contact information available for this customer.");
       return;
     }
 
@@ -185,7 +185,7 @@ export default function BarberCalendarView({ barberId }) {
       setHistoryModal({ open: true, appointment, history, loading: false });
     } catch (historyError) {
       setHistoryModal({ open: true, appointment, history: null, loading: false });
-      setError(historyError.message || "No se pudo cargar el historial del cliente.");
+      setError(historyError.message || "Unable to load customer history.");
     }
   };
 
@@ -195,7 +195,7 @@ export default function BarberCalendarView({ barberId }) {
 
   const requestNotificationPermission = async () => {
     if (typeof Notification === "undefined") {
-      setError("Este navegador no soporta notificaciones.");
+      setError("This browser does not support notifications.");
       return;
     }
 
@@ -203,12 +203,12 @@ export default function BarberCalendarView({ barberId }) {
       const permission = await Notification.requestPermission();
       setNotificationPermission(permission);
       if (permission === "granted") {
-        setActionMessage("Notificaciones habilitadas. Te avisaremos cuando llegue una nueva cita.");
+        setActionMessage("Notifications enabled. We will notify you when a new appointment arrives.");
       } else {
-        setActionMessage("No se habilitaron las notificaciones.");
+        setActionMessage("Notifications were not enabled.");
       }
     } catch (notifyError) {
-      setError("No se pudo solicitar permiso de notificaciones.");
+      setError("Unable to request notification permissions.");
     }
   };
 
@@ -218,7 +218,7 @@ export default function BarberCalendarView({ barberId }) {
     try {
       setLoading(true);
       await completeAppointmentWithProductSales(modalState.appointment.id, selectedItems);
-      setActionMessage("Cita finalizada y ventas de producto registradas.");
+      setActionMessage("Appointment completed and product sales recorded.");
       closeModal();
       await loadData();
       navigate("/barber/sales", {
@@ -229,22 +229,22 @@ export default function BarberCalendarView({ barberId }) {
         }
       });
     } catch (completeError) {
-      setError(completeError.message || "No se pudo completar la cita.");
+      setError(completeError.message || "Unable to complete the appointment.");
     } finally {
       setLoading(false);
     }
   };
 
   if (!barberId) {
-    return <p>Selecciona un barbero para ver su calendario.</p>;
+    return <p>Select a barber to view their schedule.</p>;
   }
 
   return (
     <section style={{ padding: "1.5rem" }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", alignItems: "center", flexWrap: "wrap" }}>
         <div>
-          <h2>Agenda diaria del barbero</h2>
-          <p>Fecha: {appointmentDate}</p>
+          <h2>Barber daily schedule</h2>
+          <p>Date: {appointmentDate}</p>
         </div>
         <input
           type="date"
@@ -256,14 +256,14 @@ export default function BarberCalendarView({ barberId }) {
 
       <div style={{ display: "flex", alignItems: "center", gap: "1rem", flexWrap: "wrap", marginTop: "1rem" }}>
         <span style={{ color: "#444" }}>
-          Notificaciones: {notificationPermission === "granted" ? "habilitadas" : notificationPermission === "denied" ? "bloqueadas" : "pendientes"}
+          Notifications: {notificationPermission === "granted" ? "enabled" : notificationPermission === "denied" ? "blocked" : "pending"}
         </span>
         {notificationPermission !== "granted" ? (
           <button
             style={{ padding: "0.55rem 1rem", borderRadius: "0.75rem", border: "none", background: "#2d98da", color: "white", cursor: "pointer" }}
             onClick={requestNotificationPermission}
           >
-            Solicitar notificaciones
+            Request notifications
           </button>
         ) : null}
         {pushMessage ? (
@@ -286,9 +286,9 @@ export default function BarberCalendarView({ barberId }) {
       ) : null}
 
       {loading ? (
-        <p>Cargando citas...</p>
+        <p>Loading appointments...</p>
       ) : appointments.length === 0 ? (
-        <p>No hay citas para esta fecha.</p>
+        <p>No appointments for this date.</p>
       ) : (
         <div style={{ display: "grid", gap: "1rem" }}>
           {appointments.map((appointment) => (
@@ -305,7 +305,7 @@ export default function BarberCalendarView({ barberId }) {
               <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", alignItems: "flex-start", flexWrap: "wrap" }}>
                 <div>
                   <p style={{ margin: 0, fontWeight: 700 }}>{appointment.appointmentTime}</p>
-                  <p style={{ margin: "0.25rem 0" }}>{appointment.customer_name || "Cliente"}</p>
+                  <p style={{ margin: "0.25rem 0" }}>{appointment.customer_name || "Customer"}</p>
                   <p style={{ margin: "0.25rem 0", color: "#555" }}>{appointment.customer_phone}</p>
                 </div>
                 <div style={{ textAlign: "right" }}>
@@ -323,7 +323,7 @@ export default function BarberCalendarView({ barberId }) {
                     style={{ padding: "0.65rem 1rem", borderRadius: "0.75rem", border: "none", background: "#30336b", color: "white", cursor: "pointer" }}
                     onClick={() => handleStatusChange(appointment)}
                   >
-                    {ACTION_LABELS[appointment.status] ?? "Actualizar"}
+                    {ACTION_LABELS[appointment.status] ?? "Update"}
                   </button>
                 ) : null}
 
@@ -332,7 +332,7 @@ export default function BarberCalendarView({ barberId }) {
                     style={{ padding: "0.65rem 1rem", borderRadius: "0.75rem", border: "1px solid #ccc", background: "white", color: "#333", cursor: "pointer" }}
                     onClick={() => handleNoShow(appointment)}
                   >
-                    Marcar no-show
+                    Mark no-show
                   </button>
                 ) : null}
 
@@ -341,7 +341,7 @@ export default function BarberCalendarView({ barberId }) {
                     style={{ padding: "0.65rem 1rem", borderRadius: "0.75rem", border: "1px solid #8e44ad", background: "white", color: "#8e44ad", cursor: "pointer" }}
                     onClick={() => handleShowHistory(appointment)}
                   >
-                    Ver historial del cliente
+                    View customer history
                   </button>
                 ) : null}
               </div>
@@ -353,12 +353,12 @@ export default function BarberCalendarView({ barberId }) {
       {modalState.open ? (
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.45)", display: "flex", alignItems: "center", justifyContent: "center", padding: "1rem", zIndex: 1000 }}>
           <div style={{ width: "min(640px,100%)", background: "white", borderRadius: "1rem", padding: "1.5rem" }}>
-            <h3>Finalizar cita</h3>
-            <p>Cliente: {modalState.appointment.customer_name}</p>
-            <p>Servicio: {modalState.appointment.serviceName}</p>
+            <h3>Complete appointment</h3>
+            <p>Customer: {modalState.appointment.customer_name}</p>
+            <p>Service: {modalState.appointment.serviceName}</p>
             <div style={{ margin: "1rem 0" }}>
               <label style={{ display: "block", marginBottom: "0.75rem" }}>
-                Método de pago
+                Payment method
                 <select
                   value={paymentMethod}
                   onChange={(event) => setPaymentMethod(event.target.value)}
@@ -373,9 +373,9 @@ export default function BarberCalendarView({ barberId }) {
               </label>
 
               <div style={{ marginBottom: "1rem" }}>
-                <p style={{ margin: "0 0 0.75rem" }}>Productos consumidos</p>
+                <p style={{ margin: "0 0 0.75rem" }}>Products consumed</p>
                 {availableItems.length === 0 ? (
-                  <p style={{ margin: 0 }}>No hay productos disponibles para vender.</p>
+                  <p style={{ margin: 0 }}>No products available for sale.</p>
                 ) : (
                   availableItems.map((product) => {
                     const selected = selectedItems.find((item) => item.product_id === product.id);
@@ -405,13 +405,13 @@ export default function BarberCalendarView({ barberId }) {
                 style={{ padding: "0.75rem 1rem", borderRadius: "0.75rem", border: "1px solid #ccc", background: "white", cursor: "pointer" }}
                 onClick={closeModal}
               >
-                Cancelar
+                Cancel
               </button>
               <button
                 style={{ padding: "0.75rem 1rem", borderRadius: "0.75rem", border: "none", background: "#0097e6", color: "white", cursor: "pointer" }}
                 onClick={handleCompleteWithProducts}
               >
-                Finalizar cita
+                Finish appointment
               </button>
             </div>
           </div>
@@ -423,9 +423,9 @@ export default function BarberCalendarView({ barberId }) {
           <div style={{ width: "min(760px,100%)", background: "white", borderRadius: "1rem", padding: "1.5rem", maxHeight: "90vh", overflowY: "auto" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem" }}>
               <div>
-                <h3>Historial de cliente</h3>
+                <h3>Customer history</h3>
                 <p style={{ margin: 0 }}>
-                  {historyModal.appointment?.customer_name || "Cliente"} • {historyModal.appointment?.customer_phone}
+                  {historyModal.appointment?.customer_name || "Customer"} • {historyModal.appointment?.customer_phone}
                 </p>
               </div>
               <button
@@ -437,7 +437,7 @@ export default function BarberCalendarView({ barberId }) {
             </div>
 
             {historyModal.loading ? (
-              <p>Cargando historial...</p>
+              <p>Loading history...</p>
             ) : historyModal.history && historyModal.history.appointments.length > 0 ? (
               historyModal.history.appointments.map((item) => (
                 <div key={item.id} style={{ marginTop: "1rem", padding: "1rem", borderRadius: "0.75rem", background: "#f8f9fa", border: "1px solid #e0e0e0" }}>
@@ -455,7 +455,7 @@ export default function BarberCalendarView({ barberId }) {
                   </div>
                   {historyModal.history.productsByAppointment?.[item.id] ? (
                     <div style={{ marginTop: "0.75rem" }}>
-                      <p style={{ margin: "0 0 0.35rem", fontWeight: 700 }}>Productos registrados</p>
+                      <p style={{ margin: "0 0 0.35rem", fontWeight: 700 }}>Registered products</p>
                       <ul style={{ margin: 0, paddingLeft: "1.25rem" }}>
                         {historyModal.history.productsByAppointment[item.id].map((product, idx) => (
                           <li key={`${item.id}-${idx}`}>
@@ -468,7 +468,7 @@ export default function BarberCalendarView({ barberId }) {
                 </div>
               ))
             ) : (
-              <p>No se encontró historial para este cliente.</p>
+              <p>No history found for this customer.</p>
             )}
           </div>
         </div>

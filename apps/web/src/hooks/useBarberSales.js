@@ -12,7 +12,7 @@ export function useBarberSales(barberId) {
       const catalog = await getProductsForSale();
       setProducts(catalog);
     } catch (fetchError) {
-      setError(fetchError?.message || "No se pudieron cargar los productos.");
+      setError(fetchError?.message || "Unable to load products.");
       setProducts([]);
     }
   }, []);
@@ -27,7 +27,7 @@ export function useBarberSales(barberId) {
       const todaysSales = await getBarberTodaySales(barberId);
       setSales(todaysSales);
     } catch (fetchError) {
-      setError(fetchError?.message || "No se pudieron cargar las ventas de hoy.");
+      setError(fetchError?.message || "Unable to load today's sales.");
       setSales([]);
     }
   }, [barberId]);
@@ -37,14 +37,14 @@ export function useBarberSales(barberId) {
     setLoading(true);
     setError("");
     Promise.all([loadProducts(), loadSales()])
-      .catch((fetchError) => setError(fetchError?.message || "Error cargando datos de ventas."))
+      .catch((fetchError) => setError(fetchError?.message || "Error loading sales data."))
       .finally(() => setLoading(false));
   }, [barberId, loadProducts, loadSales]);
 
   const createSale = useCallback(
     async ({ productId, quantity, totalPrice, paymentMethod }) => {
       if (!barberId) {
-        throw new Error("No se pudo identificar al barbero.");
+        throw new Error("Unable to identify the barber.");
       }
 
       setLoading(true);
@@ -55,7 +55,7 @@ export function useBarberSales(barberId) {
         await loadSales();
         return sale;
       } catch (saleError) {
-        setError(saleError?.message || "No se pudo registrar la venta.");
+        setError(saleError?.message || "Unable to register the sale.");
         throw saleError;
       } finally {
         setLoading(false);

@@ -5,10 +5,10 @@ import { useBarberAppointments } from "../hooks/useBarberAppointments";
 import "./BarberDashboard.css";
 
 const STATUS_LABELS = {
-  pending: "Pendiente",
-  confirmed: "Confirmada",
-  done: "Realizada",
-  cancelled: "Cancelada"
+  pending: "Pending",
+  confirmed: "Confirmed",
+  done: "Completed",
+  cancelled: "Cancelled"
 };
 
 const formatTime = (time) => time?.slice(0, 5) ?? time;
@@ -16,20 +16,20 @@ const formatTime = (time) => time?.slice(0, 5) ?? time;
 const formatDate = (dateStr) => {
   const [year, month, day] = dateStr.split("-");
   const months = [
-    "enero",
-    "febrero",
-    "marzo",
-    "abril",
-    "mayo",
-    "junio",
-    "julio",
-    "agosto",
-    "septiembre",
-    "octubre",
-    "noviembre",
-    "diciembre"
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
   ];
-  return `${parseInt(day)} de ${months[parseInt(month, 10) - 1]} de ${year}`;
+  return `${parseInt(day)} ${months[parseInt(month, 10) - 1]} ${year}`;
 };
 
 export default function BarberDashboard() {
@@ -63,7 +63,7 @@ export default function BarberDashboard() {
       const payoutData = await getBarberPayoutRange(barberId, rangeStart, rangeEnd);
       setPayout(payoutData);
     } catch (fetchError) {
-      setPayoutError(fetchError?.message || "No se pudo cargar los ingresos del período.");
+      setPayoutError(fetchError?.message || "Unable to load payout data for the selected period.");
     } finally {
       setPayoutLoading(false);
     }
@@ -86,10 +86,10 @@ export default function BarberDashboard() {
   return (
     <section className="barber-dashboard-shell">
       <header className="barber-dashboard-header">
-        <p className="barber-dashboard-tag">Panel de Barbero</p>
-        <h1 className="barber-dashboard-title">Agenda y ganancias</h1>
+        <p className="barber-dashboard-tag">Barber Dashboard</p>
+        <h1 className="barber-dashboard-title">Schedule and earnings</h1>
         <p className="barber-dashboard-description">
-          Revisa las citas de hoy y el total de ingresos por servicios y productos.
+          Review today’s appointments and total service and product income.
         </p>
       </header>
 
@@ -99,10 +99,10 @@ export default function BarberDashboard() {
 
       <section className="dashboard-grid">
         <div className="dashboard-card">
-          <p>Periodo de pago</p>
+          <p>Payout period</p>
           <div className="dashboard-card-grid">
             <label>
-              Fecha inicio
+              Start date
               <input
                 type="date"
                 value={rangeStart}
@@ -111,7 +111,7 @@ export default function BarberDashboard() {
               />
             </label>
             <label>
-              Fecha fin
+              End date
               <input
                 type="date"
                 value={rangeEnd}
@@ -124,18 +124,18 @@ export default function BarberDashboard() {
 
         <div className="dashboard-card">
           <div className="appointments-header">
-            <p>Ingresos combinados</p>
-            <strong>{isBusy ? "Cargando..." : `$${Number((payout.service_total ?? 0) + (payout.product_total ?? 0)).toFixed(2)}`}</strong>
+            <p>Combined income</p>
+            <strong>{isBusy ? "Loading..." : `$${Number((payout.service_total ?? 0) + (payout.product_total ?? 0)).toFixed(2)}`}</strong>
           </div>
           {payoutError ? <p className="text-error">{payoutError}</p> : null}
           {!payoutError ? (
             <div className="dashboard-summary">
               <div className="dashboard-summary-row">
-                <span>Servicios</span>
+                <span>Services</span>
                 <strong>${Number(payout.service_total ?? 0).toFixed(2)}</strong>
               </div>
               <div className="dashboard-summary-row">
-                <span>Productos</span>
+                <span>Products</span>
                 <strong>${Number(payout.product_total ?? 0).toFixed(2)}</strong>
               </div>
             </div>
@@ -146,35 +146,35 @@ export default function BarberDashboard() {
       <section className="appointments-panel">
         <div className="appointments-header">
           <div>
-            <h2>Citas de hoy</h2>
-            <p className="barber-dashboard-description">Fecha {formatDate(appointmentDate)}</p>
+            <h2>Today's appointments</h2>
+            <p className="barber-dashboard-description">Date {formatDate(appointmentDate)}</p>
           </div>
           <button className="page-button button-secondary" type="button" onClick={refreshAppointments}>
-            Actualizar agenda
+            Refresh schedule
           </button>
         </div>
 
         {appointmentsError ? <p className="text-error">{appointmentsError}</p> : null}
 
         {appointmentsLoading ? (
-          <p>No hay citas disponibles.</p>
+          <p>No appointments available.</p>
         ) : appointments.length === 0 ? (
-          <p>No hay citas para hoy.</p>
+          <p>No appointments for today.</p>
         ) : (
           <div className="appointment-list">
             {appointments.map((appointment) => (
               <article key={appointment.id} className="appointment-card">
                 <div className="appointment-meta">
                   <div>
-                    <p>Cliente</p>
-                    <strong>{appointment.guestName || "Cliente"}</strong>
+                    <p>Customer</p>
+                    <strong>{appointment.guestName || "Customer"}</strong>
                   </div>
                   <div>
-                    <p>Servicio</p>
+                    <p>Service</p>
                     <strong>{appointment.serviceName}</strong>
                   </div>
                   <div>
-                    <p>Hora</p>
+                    <p>Time</p>
                     <strong>{formatTime(appointment.appointmentTime)}</strong>
                   </div>
                 </div>
@@ -191,7 +191,7 @@ export default function BarberDashboard() {
                       className="page-button button-primary"
                       onClick={() => handleStatusChange(appointment.id, "done")}
                     >
-                      Marcar hecha
+                      Mark completed
                     </button>
                   ) : null}
                   {appointment.status !== "cancelled" ? (
@@ -200,7 +200,7 @@ export default function BarberDashboard() {
                       className="page-button button-danger"
                       onClick={() => handleStatusChange(appointment.id, "cancelled")}
                     >
-                      Cancelar cita
+                      Cancel appointment
                     </button>
                   ) : null}
                 </div>

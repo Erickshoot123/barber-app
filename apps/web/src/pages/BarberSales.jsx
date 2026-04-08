@@ -4,8 +4,8 @@ import { useBarberSales } from "../hooks/useBarberSales";
 import "./BarberSales.css";
 
 const PAYMENT_METHODS = [
-  { value: "cash", label: "Efectivo" },
-  { value: "card", label: "Tarjeta" }
+  { value: "cash", label: "Cash" },
+  { value: "card", label: "Card" }
 ];
 
 export default function BarberSales() {
@@ -33,17 +33,17 @@ export default function BarberSales() {
 
   const handleConfirm = async () => {
     if (!selectedProduct) {
-      setError("Selecciona un producto.");
+      setError("Please select a product.");
       return;
     }
 
     if (!barberId) {
-      setError("No se pudo identificar al barbero.");
+      setError("Unable to identify the barber.");
       return;
     }
 
     if (quantity <= 0 || quantity > selectedProduct.stock) {
-      setError("Cantidad inválida. Verifica el stock disponible.");
+      setError("Invalid quantity. Check available stock.");
       return;
     }
 
@@ -57,12 +57,12 @@ export default function BarberSales() {
         totalPrice: Number((selectedProduct.price * quantity).toFixed(2)),
         paymentMethod
       });
-      setStatusMessage(`Venta registrada: ${selectedProduct.name} x${quantity}.`);
+      setStatusMessage(`Sale recorded: ${selectedProduct.name} x${quantity}.`);
       setQuantity(1);
       setSelectedProductId(products.length > 0 ? products[0].id : "");
     } catch (saleError) {
       console.error("Error registrando venta:", saleError);
-      setError(saleError?.message || "No se pudo registrar la venta.");
+      setError(saleError?.message || "Unable to record the sale.");
     }
   };
 
@@ -70,9 +70,9 @@ export default function BarberSales() {
     <section className="barber-sales-shell">
       <header className="barber-sales-header">
         <div>
-          <p className="section-tag">Terminal de ventas</p>
-          <h1>Registro POS</h1>
-          <p>Registra ventas de productos y controla el inventario desde la estación del barbero.</p>
+          <p className="section-tag">Sales terminal</p>
+          <h1>POS Register</h1>
+          <p>Record product sales and manage inventory from the barber station.</p>
           {barberError ? <p className="form-error">{barberError}</p> : null}
         </div>
       </header>
@@ -80,7 +80,7 @@ export default function BarberSales() {
       <div className="product-sale-shell">
         <div className="sale-panel">
           <label>
-            Producto
+            Product
             <select
               value={selectedProduct?.id ?? ""}
               onChange={(e) => setSelectedProductId(e.target.value)}
@@ -88,14 +88,14 @@ export default function BarberSales() {
             >
               {products.map((product) => (
                 <option key={product.id} value={product.id}>
-                  {product.name} - ${product.price.toFixed(2)} ({product.stock} en stock)
+                  {product.name} - ${product.price.toFixed(2)} ({product.stock} in stock)
                 </option>
               ))}
             </select>
           </label>
 
           <label>
-            Cantidad
+            Quantity
             <input
               type="number"
               min="1"
@@ -107,7 +107,7 @@ export default function BarberSales() {
           </label>
 
           <label>
-            Método de pago
+            Payment method
             <select
               value={paymentMethod}
               onChange={(e) => setPaymentMethod(e.target.value)}
@@ -122,7 +122,7 @@ export default function BarberSales() {
           </label>
 
           <div className="summary-card">
-            <p>Precio unitario</p>
+            <p>Unit price</p>
             <strong>${selectedProduct?.price.toFixed(2) ?? "0.00"}</strong>
             <p>Total</p>
             <strong>${subtotal.toFixed(2)}</strong>
@@ -137,28 +137,28 @@ export default function BarberSales() {
             onClick={handleConfirm}
             disabled={loading || barberLoading || !selectedProduct || subtotal <= 0}
           >
-            {loading || barberLoading ? "Actualizando..." : "Registrar venta"}
+            {loading || barberLoading ? "Updating..." : "Record sale"}
           </button>
         </div>
 
         <div className="product-table-card">
-          <h2>Ventas del día</h2>
-          <p>Lista de ventas realizadas hoy por este barbero.</p>
+          <h2>Today's sales</h2>
+          <p>List of sales recorded today by this barber.</p>
           <div className="table-wrap">
             <table className="sales-table">
               <thead>
                 <tr>
-                  <th>Producto</th>
-                  <th>Cant.</th>
+                  <th>Product</th>
+                  <th>Qty</th>
                   <th>Total</th>
-                  <th>Pago</th>
+                  <th>Payment</th>
                 </tr>
               </thead>
               <tbody>
                 {sales.length === 0 ? (
                   <tr>
                     <td colSpan="4" className="cell-centered">
-                      No hay ventas registradas hoy.
+                      No sales recorded today.
                     </td>
                   </tr>
                 ) : (
@@ -167,7 +167,7 @@ export default function BarberSales() {
                       <td>{sale.productName}</td>
                       <td>{sale.quantity}</td>
                       <td>${sale.totalPrice.toFixed(2)}</td>
-                      <td>{sale.paymentMethod === "cash" ? "Efectivo" : "Tarjeta"}</td>
+                      <td>{sale.paymentMethod === "cash" ? "Cash" : "Card"}</td>
                     </tr>
                   ))
                 )}

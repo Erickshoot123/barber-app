@@ -17,10 +17,10 @@ export default function ServicesSection() {
   return (
     <section className="landing-section" aria-labelledby="services-heading">
       <div className="section-header">
-        <p className="section-tag">Servicios</p>
-        <h2 id="services-heading">Servicios premium para clientes exigentes</h2>
+        <p className="section-tag">Services</p>
+        <h2 id="services-heading">Premium services for discerning clients</h2>
         <p>
-          Cada servicio incluye asesoria de estilo para que el cliente salga con un look que se note.
+          Each service includes style advice so your client leaves with a look that stands out.
         </p>
       </div>
 
@@ -31,10 +31,10 @@ export default function ServicesSection() {
               <h3>{service.name}</h3>
               <strong>${service.price}</strong>
             </div>
-            <p>Servicio premium para caballeros con atencion profesional.</p>
+            <p>Premium service for gentlemen with professional attention.</p>
             <div className="service-card-meta">
               <span>{service.durationMinutes} min</span>
-              <button type="button">Reservar</button>
+              <button type="button">Book</button>
             </div>
           </article>
         ))}

@@ -19,7 +19,7 @@ export function useBarberAppointments(barberId, appointmentDate) {
       const data = await getBarberAppointments(barberId, appointmentDate);
       setAppointments(data);
     } catch (fetchError) {
-      setError(fetchError?.message || "No se pudieron cargar las citas del barbero.");
+      setError(fetchError?.message || "Unable to load the barber's appointments.");
       setAppointments([]);
     } finally {
       setLoading(false);
@@ -38,7 +38,7 @@ export function useBarberAppointments(barberId, appointmentDate) {
         await updateAppointmentStatus(appointmentId, status);
         await loadAppointments();
       } catch (statusError) {
-        setError(statusError?.message || "No se pudo actualizar el estado de la cita.");
+        setError(statusError?.message || "Unable to update the appointment status.");
         throw statusError;
       } finally {
         setLoading(false);

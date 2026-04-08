@@ -14,7 +14,7 @@ export async function getBarbersList() {
 
   return (data ?? []).map((item) => ({
     id: item.id,
-    name: item.users?.full_name ?? "Barbero",
+    name: item.users?.full_name ?? "Barber",
     specialization: item.specialization,
     isActive: item.is_available
   }));

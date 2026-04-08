@@ -3,12 +3,12 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const RESEND_URL = "https://api.resend.com/emails";
 const DEFAULT_BARBERSHOP_NAME = "Premium Barber";
-const DEFAULT_BARBERSHOP_ADDRESS = "Dirección no disponible";
-const DEFAULT_BARBERSHOP_PHONE = "Teléfono no disponible";
+const DEFAULT_BARBERSHOP_ADDRESS = "Address not available";
+const DEFAULT_BARBERSHOP_PHONE = "Phone not available";
 
 function formatDateTime(isoDate) {
   const date = new Date(isoDate);
-  const formatter = new Intl.DateTimeFormat("es-MX", {
+  const formatter = new Intl.DateTimeFormat("en-US", {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -16,18 +16,18 @@ function formatDateTime(isoDate) {
     minute: "numeric",
     hour12: true
   });
-  return formatter.format(date).replace(/, /g, " a las ");
+  return formatter.format(date).replace(/, /g, " at ");
 }
 
 function buildCancellationHtml(data) {
   const formattedDate = formatDateTime(data.scheduledAt);
 
   return `<!DOCTYPE html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cancelación de cita - ${data.barbershopName}</title>
+    <title>Appointment cancellation - ${data.barbershopName}</title>
   </head>
   <body style="margin:0;padding:0;background:#1a1a1a;color:#f1e8d3;font-family:Arial,sans-serif;">
     <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
@@ -37,45 +37,45 @@ function buildCancellationHtml(data) {
             <tr>
               <td style="padding:32px;text-align:center;background:#0f0f0f;">
                 <h1 style="margin:0;font-size:28px;color:#C8A96E;">${data.barbershopName}</h1>
-                <p style="margin:8px 0 0;color:#f1e8d3;font-size:16px;">Cancelación de tu cita</p>
+                <p style="margin:8px 0 0;color:#f1e8d3;font-size:16px;">Your appointment cancellation</p>
               </td>
             </tr>
             <tr>
               <td style="padding:32px;">
                 <p style="margin:0 0 12px;color:#f1e8d3;font-size:16px;">Hola <strong>${data.clientName}</strong>,</p>
-                <p style="margin:0 0 24px;color:#ccc;font-size:15px;line-height:1.6;">Te confirmamos que tu cita ha sido cancelada correctamente. Aquí están los detalles de la reserva cancelada:</p>
+                <p style="margin:0 0 24px;color:#ccc;font-size:15px;line-height:1.6;">We confirm your appointment has been cancelled successfully. Here are the details of the cancelled booking:</p>
 
                 <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;">
                   <tr>
-                    <td style="padding:14px 0;border-bottom:1px solid #2a2a2a;color:#f1e8d3;">Servicio</td>
+                    <td style="padding:14px 0;border-bottom:1px solid #2a2a2a;color:#f1e8d3;">Service</td>
                     <td style="padding:14px 0;border-bottom:1px solid #2a2a2a;color:#C8A96E;text-align:right;">${data.serviceName}</td>
                   </tr>
                   <tr>
-                    <td style="padding:14px 0;border-bottom:1px solid #2a2a2a;color:#f1e8d3;">Precio</td>
+                    <td style="padding:14px 0;border-bottom:1px solid #2a2a2a;color:#f1e8d3;">Price</td>
                     <td style="padding:14px 0;border-bottom:1px solid #2a2a2a;color:#C8A96E;text-align:right;">$${data.servicePrice.toFixed(2)}</td>
                   </tr>
                   <tr>
-                    <td style="padding:14px 0;border-bottom:1px solid #2a2a2a;color:#f1e8d3;">Fecha y hora</td>
+                    <td style="padding:14px 0;border-bottom:1px solid #2a2a2a;color:#f1e8d3;">Date & time</td>
                     <td style="padding:14px 0;border-bottom:1px solid #2a2a2a;color:#C8A96E;text-align:right;">${formattedDate}</td>
                   </tr>
                   <tr>
-                    <td style="padding:14px 0;border-bottom:1px solid #2a2a2a;color:#f1e8d3;">Barbero</td>
+                    <td style="padding:14px 0;border-bottom:1px solid #2a2a2a;color:#f1e8d3;">Barber</td>
                     <td style="padding:14px 0;border-bottom:1px solid #2a2a2a;color:#C8A96E;text-align:right;">${data.barberName}</td>
                   </tr>
                   <tr>
-                    <td style="padding:14px 0;color:#f1e8d3;">Ubicación</td>
+                    <td style="padding:14px 0;color:#f1e8d3;">Location</td>
                     <td style="padding:14px 0;color:#C8A96E;text-align:right;">${data.barbershopAddress}</td>
                   </tr>
                 </table>
 
                 <div style="margin-top:28px;padding:24px;background:#151515;border:1px solid #222;border-radius:12px;">
-                  <p style="margin:0;color:#f1e8d3;font-size:15px;line-height:1.6;">Gracias por confiar en <strong>${data.barbershopName}</strong>. Si necesitas reprogramar, por favor visita nuestro sitio web.</p>
+                  <p style="margin:0;color:#f1e8d3;font-size:15px;line-height:1.6;">Thank you for choosing <strong>${data.barbershopName}</strong>. If you need to reschedule, please visit our website.</p>
                 </div>
               </td>
             </tr>
             <tr>
               <td style="padding:24px;text-align:center;background:#0f0f0f;color:#777;font-size:13px;">
-                <p style="margin:0;">${data.barbershopName} • Email automático de cancelación</p>
+                <p style="margin:0;">${data.barbershopName} • Automatic cancellation email</p>
               </td>
             </tr>
           </table>
@@ -164,7 +164,7 @@ serve(async (req) => {
       body: JSON.stringify({
         from: `Premium Barber <onboarding@resend.dev>`,
         to: 'eryallanospe@ittepic.edu.mx',
-        subject: "Tu cita ha sido cancelada - Premium Barber",
+        subject: "Your appointment has been cancelled - Premium Barber",
         html
       })
     });

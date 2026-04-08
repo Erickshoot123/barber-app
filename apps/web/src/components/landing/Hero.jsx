@@ -17,14 +17,13 @@ export default function Hero({ onScrollToBooking }) {
       <div className="hero-overlay" />
       <div className="container">
         <div className="hero-content">
-          <p className="hero-kicker">Barberia premium</p>
-          <h1 className="hero-title">Cortes de precision para destacar tu estilo</h1>
+          <p className="hero-kicker">Premium Barber Shop</p>
+          <h1 className="hero-title">Precision cuts to elevate your style</h1>
           <p className="hero-subtitle">
-            Reserva en segundos con tu barbero favorito y vive una experiencia clasica con acabado
-            moderno.
+            Book in seconds with your favorite barber and enjoy a classic experience with a modern finish.
           </p>
           <Link className="hero-cta" to="/citas" onClick={handleClick}>
-            Agendar Cita
+            Book Appointment
           </Link>
         </div>
       </div>

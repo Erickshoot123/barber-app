@@ -5,8 +5,7 @@ import AdminLayout from "./layouts/AdminLayout";
 import {
   StaffRoute,
   AdminRoute,
-  BarberRoute,
-  ManagerOnlyRoute
+  BarberRoute
 } from "./routes/ProtectedRoutes";
 import "./styles/design-tokens.css";
 import "./app.css";
@@ -26,10 +25,8 @@ import Servicios from "./pages/Servicios";
 import Productos from "./pages/Productos";
 import AdminBarbers from "./pages/AdminBarbers";
 import BarbershopConfig from "./pages/BarbershopConfig";
-import ManagerDashboard from "./pages/ManagerDashboard";
 import BarberDashboard from "./pages/BarberDashboard";
 import BarberSales from "./pages/BarberSales";
-import MisCitas from "./pages/MisCitas";
 
 export default function App() {
   return (
@@ -118,18 +115,6 @@ export default function App() {
           }
         />
 
-        {/* Manager-only section */}
-        <Route
-          path="/manager"
-          element={
-            <ManagerOnlyRoute>
-              <AdminLayout>
-                <ManagerDashboard />
-              </AdminLayout>
-            </ManagerOnlyRoute>
-          }
-        />
-
         <Route
           path="/barber/dashboard"
           element={
@@ -165,15 +150,6 @@ export default function App() {
           element={
             <MainLayout>
               <CancelAppointment />
-            </MainLayout>
-          }
-        />
-
-        <Route
-          path="/mis-citas"
-          element={
-            <MainLayout>
-              <MisCitas />
             </MainLayout>
           }
         />

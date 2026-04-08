@@ -5,14 +5,15 @@ import {
   getTodayAppointmentsChronological
 } from "../services/financialReportsService";
 import { getDailyProductRevenue } from "../services/salesReportService";
+import { updateAppointmentStatusAdmin } from "../services/appointmentsService";
 import { supabase } from "../services/supabaseClient";
 import ServiceError from "../components/common/ServiceError";
 import ExportButtons from "../components/admin/ExportButtons";
 import "./admin-finance.css";
 
-const currency = new Intl.NumberFormat("es-MX", {
+const currency = new Intl.NumberFormat("en-US", {
   style: "currency",
-  currency: "MXN",
+  currency: "USD",
   maximumFractionDigits: 2
 });
 
@@ -34,6 +35,8 @@ export default function AdminDashboard() {
   const [error, setError] = useState("");
   const [hasServiceError, setHasServiceError] = useState(false);
   const [retryTrigger, setRetryTrigger] = useState(0);
+  const [statusUpdatingIds, setStatusUpdatingIds] = useState({});
+  const [statusUpdateErrors, setStatusUpdateErrors] = useState({});
   const [newAppointmentAlert, setNewAppointmentAlert] = useState(false);
 
   useEffect(() => {
@@ -52,6 +55,21 @@ export default function AdminDashboard() {
       supabase.removeChannel(channel);
     };
   }, []);
+
+  const refreshAppointments = async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const todayAppointments = await getTodayAppointmentsChronological();
+      setAppointments(todayAppointments);
+      setHasServiceError(false);
+    } catch (fetchError) {
+      if (import.meta.env.DEV) console.error("AdminDashboard refresh appointments error:", fetchError);
+      setError("Unable to refresh appointments. Please try again later.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
     const loadDashboard = async () => {
@@ -76,7 +94,7 @@ export default function AdminDashboard() {
         setHasServiceError(false);
       } catch (fetchError) {
         if (import.meta.env.DEV) console.error("AdminDashboard load error:", fetchError);
-        setError("Estamos actualizando nuestro sistema de citas. Por favor intenta de nuevo más tarde.");
+        setError("We are updating our appointment system. Please try again later.");
         setHasServiceError(true);
       } finally {
         setLoading(false);
@@ -85,6 +103,24 @@ export default function AdminDashboard() {
 
     loadDashboard();
   }, [retryTrigger]);
+
+  const handleUpdateAppointmentStatus = async (appointmentId, newStatus) => {
+    setStatusUpdateErrors((prev) => ({ ...prev, [appointmentId]: "" }));
+    setStatusUpdatingIds((prev) => ({ ...prev, [appointmentId]: true }));
+
+    try {
+      await updateAppointmentStatusAdmin(appointmentId, newStatus);
+      await refreshAppointments();
+    } catch (updateError) {
+      if (import.meta.env.DEV) console.error("AdminDashboard status update error:", updateError);
+      setStatusUpdateErrors((prev) => ({
+        ...prev,
+        [appointmentId]: updateError?.message || "Unable to update appointment status."
+      }));
+    } finally {
+      setStatusUpdatingIds((prev) => ({ ...prev, [appointmentId]: false }));
+    }
+  };
 
   const maxDailyValue = useMemo(() => {
     const max = Math.max(...weeklySummary.byDay.map((entry) => entry.value), 0);
@@ -104,52 +140,52 @@ export default function AdminDashboard() {
   return (
     <section className="finance-shell" aria-labelledby="admin-dashboard-title">
       <header className="finance-header">
-        <p className="finance-tag">Panel de Administracion</p>
-        <h1 id="admin-dashboard-title">Control diario y corte de caja</h1>
-        <p>Resumen financiero en tiempo real basado en citas completadas.</p>
+        <p className="finance-tag">Admin Dashboard</p>
+        <h1 id="admin-dashboard-title">Daily control and cash cut</h1>
+        <p>Real-time financial overview based on completed appointments.</p>
       </header>
 
       {newAppointmentAlert ? (
         <div className="finance-alert" style={{ marginBottom: "1rem", padding: "1rem", borderRadius: "0.75rem", background: "#fff4e5", color: "#8a5200", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span>¡Nueva cita recibida! Revisa el panel de citas para atenderla.</span>
+          <span>New appointment received! Check the appointments panel to handle it.</span>
           <button
             type="button"
             onClick={() => setNewAppointmentAlert(false)}
             style={{ border: "none", background: "transparent", color: "#8a5200", cursor: "pointer", fontWeight: 700 }}
           >
-            Cerrar
+            Close
           </button>
         </div>
       ) : null}
 
-      <ExportButtons data={appointments} reportName="Reporte_Diario_Citas" />
+      <ExportButtons data={appointments} reportName="Daily_Appointments_Report" />
 
       {error ? <p className="finance-error">{error}</p> : null}
 
       <div className="finance-kpis">
         <article className="finance-kpi-card">
-          <h2>Corte de caja diario</h2>
+          <h2>Daily cash cut</h2>
           <strong>{currency.format(cashCut.total)}</strong>
-          <p>{cashCut.completedCount} citas finalizadas hoy</p>
+          <p>{cashCut.completedCount} completed appointments today</p>
         </article>
 
         <article className="finance-kpi-card">
-          <h2>Ingreso semanal</h2>
+          <h2>Weekly revenue</h2>
           <strong>{currency.format(weeklySummary.totalRevenue)}</strong>
-          <p>{weeklySummary.completedCount} citas completadas</p>
+          <p>{weeklySummary.completedCount} completed appointments</p>
         </article>
 
         <article className="finance-kpi-card">
-          <h2>Ticket promedio</h2>
+          <h2>Average ticket</h2>
           <strong>{currency.format(weeklySummary.averageTicket)}</strong>
-          <p>Promedio por cita finalizada</p>
+          <p>Average per completed appointment</p>
         </article>
 
         <article className="finance-kpi-card">
-          <h2>Ingresos por productos</h2>
+          <h2>Product revenue</h2>
           <strong>{currency.format(productRevenue.totalRevenue)}</strong>
           <p>
-            Efectivo {currency.format(productRevenue.cashTotal)} • Terminal 
+            Cash {currency.format(productRevenue.cashTotal)} • Terminal 
             {currency.format(productRevenue.terminalTotal)}
           </p>
         </article>
@@ -157,29 +193,29 @@ export default function AdminDashboard() {
 
       <section className="finance-panel" aria-labelledby="daily-bookings-heading">
         <div className="panel-title-row">
-          <h2 id="daily-bookings-heading">Gestor de citas del dia</h2>
-          <span>{appointments.length} registros</span>
+          <h2 id="daily-bookings-heading">Today's appointments manager</h2>
+          <span>{appointments.length} records</span>
         </div>
 
         {loading ? (
-          <p>Cargando citas...</p>
+          <p>Loading appointments...</p>
         ) : (
           <div className="table-wrap">
             <table className="finance-table">
               <thead>
                 <tr>
-                  <th>Hora</th>
-                  <th>Cliente</th>
-                  <th>Telefono</th>
-                  <th>Servicio</th>
-                  <th>Estado</th>
-                  <th>Precio</th>
+                  <th>Time</th>
+                  <th>Customer</th>
+                  <th>Phone</th>
+                  <th>Service</th>
+                  <th>Status</th>
+                  <th>Price</th>
                 </tr>
               </thead>
               <tbody>
                 {appointments.length === 0 ? (
                   <tr>
-                    <td colSpan={6}>No hay citas para hoy.</td>
+                    <td colSpan={6}>There are no appointments for today.</td>
                   </tr>
                 ) : (
                   appointments.map((appointment) => (
@@ -189,9 +225,52 @@ export default function AdminDashboard() {
                       <td>{appointment.customerPhone}</td>
                       <td>{appointment.serviceName}</td>
                       <td>
-                        <span className={`status-pill status-${appointment.status}`}>
-                          {appointment.status}
-                        </span>
+                        <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                          <span className={`status-pill status-${appointment.status}`}>
+                            {appointment.status}
+                          </span>
+
+                          {(appointment.status === "pending" || appointment.status === "confirmed") && (
+                            <div className="status-action-group">
+                              {appointment.status === "pending" ? (
+                                <button
+                                  type="button"
+                                  onClick={() => handleUpdateAppointmentStatus(appointment.id, "confirmed")}
+                                  disabled={statusUpdatingIds[appointment.id]}
+                                  className="status-action-btn status-action-confirm"
+                                >
+                                  {statusUpdatingIds[appointment.id] ? "Updating..." : "Confirm"}
+                                </button>
+                              ) : null}
+
+                              {appointment.status === "confirmed" ? (
+                                <button
+                                  type="button"
+                                  onClick={() => handleUpdateAppointmentStatus(appointment.id, "done")}
+                                  disabled={statusUpdatingIds[appointment.id]}
+                                  className="status-action-btn status-action-confirm"
+                                >
+                                  {statusUpdatingIds[appointment.id] ? "Updating..." : "Mark Done"}
+                                </button>
+                              ) : null}
+
+                              <button
+                                type="button"
+                                onClick={() => handleUpdateAppointmentStatus(appointment.id, "cancelled")}
+                                disabled={statusUpdatingIds[appointment.id]}
+                                className="status-action-btn status-action-cancel"
+                              >
+                                {statusUpdatingIds[appointment.id] ? "Updating..." : "Cancel"}
+                              </button>
+                            </div>
+                          )}
+
+                          {statusUpdateErrors[appointment.id] ? (
+                            <p style={{ color: "#e74c3c", margin: 0, fontSize: "0.8rem" }}>
+                              {statusUpdateErrors[appointment.id]}
+                            </p>
+                          ) : null}
+                        </div>
                       </td>
                       <td>{currency.format(appointment.totalPrice)}</td>
                     </tr>
@@ -205,11 +284,11 @@ export default function AdminDashboard() {
 
       <section className="finance-panel" aria-labelledby="chart-heading">
         <div className="panel-title-row">
-          <h2 id="chart-heading">Ingresos ultimos 7 dias</h2>
+          <h2 id="chart-heading">Revenue last 7 days</h2>
         </div>
         <div className="mini-chart">
           {weeklySummary.byDay.length === 0 ? (
-            <p>Sin ingresos registrados en el rango semanal.</p>
+            <p>No revenue recorded for the weekly range.</p>
           ) : (
             weeklySummary.byDay.map((entry) => (
               <div key={entry.date} className="chart-row">

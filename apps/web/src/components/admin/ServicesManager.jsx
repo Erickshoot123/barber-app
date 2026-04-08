@@ -63,8 +63,8 @@ export default function ServicesManager() {
         }))
       );
     } catch (error) {
-      console.error("Error al cargar servicios:", error);
-      setToastMessage("No se pudo cargar servicios. Revisa conexión Supabase.", "error");
+      console.error("Error loading services:", error);
+      setToastMessage("Unable to load services. Check your Supabase connection.", "error");
     } finally {
       setLoading(false);
     }
@@ -99,15 +99,15 @@ export default function ServicesManager() {
 
   const validateForm = () => {
     if (!form.name.trim()) {
-      return "Nombre del servicio es obligatorio.";
+      return "Service name is required.";
     }
     const price = parseDecimal(form.price);
     if (price === null || price <= 0) {
-      return "Precio debe ser numérico y mayor a 0.";
+      return "Price must be a number greater than 0.";
     }
     const duration = Number(form.duration);
     if (Number.isNaN(duration) || duration <= 0) {
-      return "Duración debe ser un entero positivo.";
+      return "Duration must be a positive integer.";
     }
     return "";
   };
@@ -134,22 +134,22 @@ export default function ServicesManager() {
       if (modalMode === "create") {
         const { error } = await supabase.from("services").insert(payload);
         if (error) throw error;
-        setToastMessage("Servicio creado con éxito", "success");
+        setToastMessage("Service created successfully", "success");
       } else if (modalMode === "edit" && currentServiceId) {
         const { error } = await supabase
           .from("services")
           .update(payload)
           .eq("id", currentServiceId);
         if (error) throw error;
-        setToastMessage("Servicio actualizado con éxito", "success");
+        setToastMessage("Service updated successfully", "success");
       }
 
       setShowModal(false);
       await fetchServices();
     } catch (error) {
-      console.error("Error guardando servicio:", error);
-      setErrorMessage(error.message || "No se pudo guardar el servicio.");
-      setToastMessage("Error al guardar servicio", "error");
+      console.error("Error saving service:", error);
+      setErrorMessage(error.message || "Unable to save the service.");
+      setToastMessage("Error saving service", "error");
     } finally {
       setSubmitting(false);
     }
@@ -165,12 +165,12 @@ export default function ServicesManager() {
     try {
       const { error } = await supabase.from("services").delete().eq("id", deleteService.id);
       if (error) throw error;
-      setToastMessage("Servicio eliminado con éxito", "success");
+      setToastMessage("Service deleted successfully", "success");
       setDeleteService(null);
       await fetchServices();
     } catch (error) {
-      console.error("Error eliminando servicio:", error);
-      setToastMessage("No se pudo eliminar servicio", "error");
+      console.error("Error deleting service:", error);
+      setToastMessage("Unable to delete service", "error");
     } finally {
       setSubmitting(false);
     }
@@ -188,9 +188,9 @@ export default function ServicesManager() {
   return (
     <section className="service-manager-shell">
       <header className="service-manager-header">
-        <h1>Administración de Servicios</h1>
+        <h1>Service Management</h1>
         <button className="button button-primary" onClick={openCreateModal}>
-          Nuevo Servicio
+          New Service
         </button>
       </header>
 
@@ -198,24 +198,24 @@ export default function ServicesManager() {
         <table className="services-table">
           <thead>
             <tr>
-              <th>Nombre</th>
-              <th>Precio (MXN)</th>
-              <th>Duración (min)</th>
-              <th>Estado</th>
-              <th>Acciones</th>
+              <th>Name</th>
+              <th>Price (USD)</th>
+              <th>Duration (min)</th>
+              <th>Status</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody>
             {loading ? (
               <tr>
                 <td colSpan="5" className="cell-centered">
-                  Cargando servicios...
+                  Loading services...
                 </td>
               </tr>
             ) : services.length === 0 ? (
               <tr>
                 <td colSpan="5" className="cell-centered">
-                  No hay servicios registrados.
+                  No services registered.
                 </td>
               </tr>
             ) : (
@@ -226,15 +226,15 @@ export default function ServicesManager() {
                   <td>{service.durationMinutes}</td>
                   <td>
                     <span className={`status-pill ${service.isActive ? "active" : "inactive"}`}>
-                      {service.isActive ? "Activo" : "Inactivo"}
+                      {service.isActive ? "Active" : "Inactive"}
                     </span>
                   </td>
                   <td className="action-cell">
                     <button className="button button-tertiary" onClick={() => openEditModal(service)}>
-                      Editar
+                      Edit
                     </button>
                     <button className="button button-danger" onClick={() => confirmDelete(service)}>
-                      Eliminar
+                      Delete
                     </button>
                   </td>
                 </tr>
@@ -247,31 +247,31 @@ export default function ServicesManager() {
       {showModal && (
         <div className="modal-backdrop" role="dialog" aria-modal="true">
           <div className="modal-card">
-            <h2>{modalMode === "create" ? "Nuevo Servicio" : "Editar Servicio"}</h2>
+            <h2>{modalMode === "create" ? "New Service" : "Edit Service"}</h2>
             <form onSubmit={handleSubmit} className="service-form">
               <label>
-                Nombre
+                Name
                 <input
                   type="text"
                   value={form.name}
                   onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
-                  placeholder="Ej. Corte Premium"
+                  placeholder="e.g. Premium cut"
                   required
                 />
               </label>
 
               <label>
-                Descripción
+                Description
                 <textarea
                   rows="2"
                   value={form.description}
                   onChange={(e) => setForm((prev) => ({ ...prev, description: e.target.value }))}
-                  placeholder="Opcional"
+                  placeholder="Optional"
                 />
               </label>
 
               <label>
-                Precio
+                Price
                 <input
                   type="number"
                   step="0.01"
@@ -283,7 +283,7 @@ export default function ServicesManager() {
               </label>
 
               <label>
-                Duración (min)
+                Duration (min)
                 <input
                   type="number"
                   step="1"
@@ -295,12 +295,12 @@ export default function ServicesManager() {
               </label>
 
               <label>
-                Categoría
+                Category
                 <input
                   type="text"
                   value={form.category}
                   onChange={(e) => setForm((prev) => ({ ...prev, category: e.target.value }))}
-                  placeholder="Corte / Barba / Combo"
+                  placeholder="Cut / Beard / Combo"
                 />
               </label>
 
@@ -310,17 +310,17 @@ export default function ServicesManager() {
                   checked={form.isActive}
                   onChange={(e) => setForm((prev) => ({ ...prev, isActive: e.target.checked }))}
                 />
-                Activo
+                Active
               </label>
 
               {errorMessage && <p className="form-error">{errorMessage}</p>}
 
               <div className="modal-actions">
                 <button type="button" className="button button-secondary" onClick={closeModal}>
-                  Cancelar
+                  Cancel
                 </button>
                 <button type="submit" className="button button-primary" disabled={submitting}>
-                  {submitting ? "Guardando..." : modalMode === "create" ? "Crear" : "Actualizar"}
+                  {submitting ? "Saving..." : modalMode === "create" ? "Create" : "Update"}
                 </button>
               </div>
             </form>
@@ -331,17 +331,16 @@ export default function ServicesManager() {
       {deleteService && (
         <div className="modal-backdrop" role="alertdialog" aria-modal="true">
           <div className="modal-card">
-            <h2>Confirmar Eliminación</h2>
+            <h2>Confirm Deletion</h2>
             <p>
-              Estás a punto de eliminar el servicio <strong>{deleteService.name}</strong>. Esta acción no se
-              puede deshacer.
+              You are about to delete the service <strong>{deleteService.name}</strong>. This action cannot be undone.
             </p>
             <div className="modal-actions">
               <button className="button button-secondary" onClick={closeDeleteModal}>
-                Cancelar
+                Cancel
               </button>
               <button className="button button-danger" onClick={handleDelete} disabled={submitting}>
-                {submitting ? "Eliminando..." : "Eliminar"}
+                {submitting ? "Deleting..." : "Delete"}
               </button>
             </div>
           </div>

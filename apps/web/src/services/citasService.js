@@ -3,9 +3,9 @@ const citasMock = [
 		id: "cita-1",
 		cliente: "Juan Perez",
 		barbero: "Carlos",
-		servicio: "Corte clasico",
+		servicio: "Classic cut",
 		hora: "10:00",
-		estado: "pendiente"
+		estado: "pending"
 	}
 ];
 

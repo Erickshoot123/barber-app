@@ -5,9 +5,9 @@ import {
 } from "../services/financialReportsService";
 import "./admin-finance.css";
 
-const currency = new Intl.NumberFormat("es-MX", {
+const currency = new Intl.NumberFormat("en-US", {
   style: "currency",
-  currency: "MXN",
+  currency: "USD",
   maximumFractionDigits: 2
 });
 
@@ -31,7 +31,7 @@ export default function AdminReportes() {
         setSummary(result);
       } catch (fetchError) {
         console.error(fetchError);
-        setError("No se pudo cargar el reporte para ese rango.");
+        setError("Unable to load the report for this range.");
       } finally {
         setLoading(false);
       }
@@ -50,9 +50,9 @@ export default function AdminReportes() {
   return (
     <section className="finance-shell" aria-labelledby="admin-reports-title">
       <header className="finance-header">
-        <p className="finance-tag">Reportes financieros</p>
-        <h1 id="admin-reports-title">Ingresos por rango de tiempo</h1>
-        <p>Filtra ingresos por periodos semanal, mensual, semestral y anual.</p>
+        <p className="finance-tag">Financial Reports</p>
+        <h1 id="admin-reports-title">Revenue by time range</h1>
+        <p>Filter revenue by weekly, monthly, semiannual, and annual periods.</p>
       </header>
 
       <div className="finance-filter-row">
@@ -72,37 +72,37 @@ export default function AdminReportes() {
 
       <div className="finance-kpis">
         <article className="finance-kpi-card">
-          <h2>Total ingresos</h2>
+          <h2>Total revenue</h2>
           <strong>{currency.format(summary.totalRevenue)}</strong>
         </article>
         <article className="finance-kpi-card">
-          <h2>Citas completadas</h2>
+          <h2>Completed appointments</h2>
           <strong>{summary.completedCount}</strong>
         </article>
         <article className="finance-kpi-card">
-          <h2>Ticket promedio</h2>
+          <h2>Average ticket</h2>
           <strong>{currency.format(summary.averageTicket)}</strong>
         </article>
       </div>
 
       <section className="finance-panel" aria-labelledby="summary-table-title">
         <div className="panel-title-row">
-          <h2 id="summary-table-title">Tabla resumen</h2>
-          {loading ? <span>Cargando...</span> : null}
+          <h2 id="summary-table-title">Summary table</h2>
+          {loading ? <span>Loading...</span> : null}
         </div>
 
         <div className="table-wrap">
           <table className="finance-table">
             <thead>
               <tr>
-                <th>Fecha</th>
-                <th>Ingreso</th>
+                <th>Date</th>
+                <th>Revenue</th>
               </tr>
             </thead>
             <tbody>
               {groupedRows.length === 0 ? (
                 <tr>
-                  <td colSpan={2}>No hay datos en este rango.</td>
+                  <td colSpan={2}>No data available for this range.</td>
                 </tr>
               ) : (
                 groupedRows.map((row) => (
