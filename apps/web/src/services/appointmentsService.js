@@ -177,6 +177,15 @@ export async function createGuestAppointment(payload) {
     throw new Error("This time slot is no longer available. Please choose another.");
   }
 
+  const { error: rateLimitError } = await supabase.rpc("check_booking_rate_limit", {
+    p_email: payload.customerEmail.trim(),
+    p_phone: normalizedPhone
+  });
+
+  if (rateLimitError) {
+    throw new Error(rateLimitError.message || "Too many appointments booked. Please try again later.");
+  }
+
   const booking = await bookAppointment({
     barberId: payload.barberId,
     serviceId: payload.serviceId,
