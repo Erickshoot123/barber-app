@@ -1,12 +1,11 @@
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Manrope:wght@500;700;800&display=swap");
-
 .navbar {
   position: sticky;
   top: 0;
   z-index: var(--z-dropdown);
-  background: var(--color-bg-primary);
-  border-bottom: 1px solid rgb(255 255 255 / 0.05);
-  backdrop-filter: blur(10px);
+  background: rgba(10, 10, 10, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .navbar-container {
@@ -24,18 +23,23 @@
   justify-content: center;
   text-align: center;
   text-decoration: none;
-  color: var(--color-text-primary);
-  font-family: var(--font-serif);
+  color: var(--color-text);
+  font-family: var(--font-display);
   font-size: var(--text-2xl);
-  font-weight: var(--font-weight-bold);
+  font-weight: 800;
   letter-spacing: 0.02em;
-  background: linear-gradient(135deg, #ffffff 0%, #d4af37 100%);
+  background: linear-gradient(135deg, #ffffff 0%, var(--color-gold) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  transition: opacity var(--duration-base) var(--ease-in-out);
 }
 
-/* Hamburger Icon */
+.navbar-brand:hover {
+  opacity: 0.85;
+}
+
+/* ── Hamburger ── */
 .hamburger {
   display: flex;
   position: absolute;
@@ -46,33 +50,41 @@
   background: none;
   border: none;
   cursor: pointer;
-  gap: 6px;
+  gap: 5px;
   padding: var(--space-2);
   z-index: 1101;
+  border-radius: var(--radius-sm);
+  transition: background var(--duration-fast) var(--ease-in-out);
+}
+
+.hamburger:hover {
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .hamburger span {
   display: block;
-  width: 24px;
+  width: 22px;
   height: 2px;
-  background: var(--color-text-primary);
+  background: var(--color-text);
   border-radius: 1px;
-  transition: all var(--duration-base) ease;
+  transition: all var(--duration-base) var(--ease-in-out);
+  transform-origin: center;
 }
 
 .hamburger.active span:nth-child(1) {
-  transform: rotate(45deg) translate(8px, 8px);
+  transform: rotate(45deg) translate(5px, 5px);
 }
 
 .hamburger.active span:nth-child(2) {
   opacity: 0;
+  transform: scaleX(0);
 }
 
 .hamburger.active span:nth-child(3) {
-  transform: rotate(-45deg) translate(7px, -7px);
+  transform: rotate(-45deg) translate(5px, -5px);
 }
 
-/* Navigation Menu */
+/* ── Nav Menu (drawer) ── */
 .nav-menu {
   position: fixed;
   left: 0;
@@ -80,11 +92,14 @@
   width: 300px;
   height: 100vh;
   max-height: 100vh;
-  min-width: 300px;
+  min-width: 280px;
   overflow-y: auto;
-  background: #121212;
-  border-right: 1px solid rgb(255 255 255 / 0.08);
-  padding: 2rem 1rem;
+  overflow-x: hidden;
+  background: #0d0d0d;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 5rem 1rem 2rem;
+  display: flex;
+  flex-direction: column;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -99,26 +114,60 @@
   transform: translateX(0);
 }
 
+/* ── Role badge ── */
+.nav-role-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.875rem;
+  margin-bottom: 1rem;
+  background: rgba(200, 169, 110, 0.07);
+  border: 1px solid rgba(200, 169, 110, 0.14);
+  border-radius: var(--radius-md);
+}
+
+.nav-role-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-gold-dim), var(--color-gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #000;
+  flex-shrink: 0;
+}
+
+.nav-role-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* ── Nav List ── */
 .nav-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  flex: 1;
-  gap: var(--space-2);
-  text-align: left;
+  gap: var(--space-1);
   padding: 0;
   margin: 0;
+  flex: 1;
 }
 
+/* ── Nav Footer ── */
 .nav-footer {
-  margin-top: auto;
-  padding-top: var(--space-6);
-  border-top: 1px solid rgb(255 255 255 / 0.08);
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .nav-link-discreet {
-  opacity: 0.78;
+  opacity: 0.7;
   font-size: var(--text-sm);
 }
 
@@ -130,8 +179,11 @@
   border: 0;
   background: transparent;
   cursor: pointer;
+  width: 100%;
+  text-align: left;
 }
 
+/* ── Nav Links ── */
 .nav-link {
   text-decoration: none;
   color: var(--color-text-secondary);
@@ -144,35 +196,42 @@
   min-height: 44px;
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
-  transition: all var(--duration-base) ease;
+  transition:
+    color var(--duration-base) var(--ease-in-out),
+    background var(--duration-base) var(--ease-in-out),
+    padding-left var(--duration-base) var(--ease-out);
   position: relative;
+  font-size: var(--text-sm);
 }
 
 .nav-link:hover {
-  color: var(--color-text-primary);
-  background: rgb(255 255 255 / 0.05);
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.05);
+  padding-left: calc(var(--space-4) + 4px);
 }
 
 .nav-link.active {
-  color: var(--color-gold-primary);
-  background: rgb(212 175 55 / 0.1);
+  color: var(--color-gold);
+  background: rgba(200, 169, 110, 0.1);
+  padding-left: calc(var(--space-4) + 6px);
 }
 
 .nav-link.active::before {
   content: "";
   position: absolute;
-  top: 0;
+  top: 25%;
   left: 0;
-  bottom: 0;
+  height: 50%;
   width: 3px;
-  background: var(--color-gold-primary);
+  background: var(--color-gold);
   border-radius: 0 2px 2px 0;
 }
 
+/* ── Backdrop ── */
 .nav-backdrop {
   position: fixed;
   inset: 0;
-  background: rgb(0 0 0 / 0.45);
+  background: rgba(0, 0, 0, 0.6);
   border: 0;
   margin: 0;
   padding: 0;
@@ -180,6 +239,7 @@
   visibility: hidden;
   pointer-events: none;
   z-index: 999;
+  cursor: pointer;
 }
 
 .nav-backdrop.active {
@@ -188,33 +248,41 @@
   pointer-events: auto;
 }
 
+/* ── Toast ── */
 .nav-toast {
   position: fixed;
   right: 1rem;
   top: calc(var(--nav-height) + 1rem);
   z-index: 1200;
-  padding: 0.85rem 1rem;
-  border-radius: 0.9rem;
-  background: rgba(30, 30, 30, 0.96);
-  color: #f8f1c2;
-  border: 1px solid rgba(212, 175, 55, 0.85);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18);
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: rgba(18, 18, 18, 0.97);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xl);
   max-width: min(320px, calc(100vw - 2rem));
-  font-size: 0.95rem;
+  font-size: var(--text-sm);
   line-height: 1.4;
+  backdrop-filter: blur(12px);
+  animation: toast-in 0.25s var(--ease-out);
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 .nav-toast-success {
-  border-color: rgba(34, 197, 94, 0.85);
-  background: rgba(15, 35, 15, 0.96);
+  border-color: rgba(34, 197, 94, 0.35);
+  color: #bbf7d0;
 }
 
 .nav-toast-error {
-  border-color: rgba(239, 68, 68, 0.85);
-  background: rgba(45, 12, 12, 0.96);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #fecaca;
 }
 
-/* Mobile Navigation */
+/* ── Mobile ── */
 @media (max-width: 767px) {
   .hamburger {
     left: var(--space-4);
@@ -223,10 +291,10 @@
   .nav-menu {
     width: min(84vw, 320px);
     min-width: auto;
+    padding-top: 4.5rem;
   }
 }
 
-/* Desktop Navigation */
 @media (min-width: 768px) {
   .navbar-container {
     padding-block: var(--space-4);

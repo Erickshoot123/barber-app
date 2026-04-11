@@ -1,0 +1,142 @@
+/* ── Legal Pages (Privacy Policy + Terms of Service) ── */
+
+.legal-shell {
+  max-width: 72ch;
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 1.5rem);
+  color: var(--color-text);
+}
+
+/* ── Page header ── */
+.legal-header {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.legal-tag {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.legal-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: var(--leading-tight);
+  color: var(--color-text);
+}
+
+.legal-meta {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ── Body content ── */
+.legal-body {
+  display: grid;
+  gap: 2rem;
+}
+
+.legal-section {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.legal-section h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+.legal-section h2::before {
+  content: "—  ";
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+}
+
+.legal-section p,
+.legal-section li {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.legal-section ul,
+.legal-section ol {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.legal-section a {
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-section a:hover {
+  color: var(--color-gold-light);
+}
+
+/* ── Highlight box (GDPR rights, etc.) ── */
+.legal-highlight {
+  background: rgba(200, 169, 110, 0.06);
+  border: 1px solid rgba(200, 169, 110, 0.15);
+  border-left: 3px solid var(--color-gold);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 1rem 1.25rem;
+}
+
+.legal-highlight p,
+.legal-highlight li {
+  color: var(--color-text-secondary);
+}
+
+/* ── Back link ── */
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.legal-back:hover {
+  color: var(--color-gold);
+}
+
+/* ── Footer nav inside legal pages ── */
+.legal-footer-nav {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: var(--text-sm);
+}
+
+.legal-footer-nav a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.legal-footer-nav a:hover {
+  color: var(--color-gold);
+}

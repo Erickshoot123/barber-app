@@ -1,0 +1,93 @@
+/* ── Toast Stack — global UI feedback toasts ── */
+/* Positioned top-right. Admin appointment toasts (AdminNotificationToasts)
+   are at bottom-right — no positional conflict.                          */
+
+.toast-stack {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 1500;          /* above modals (1300) and nav (1200)             */
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  pointer-events: none;
+  width: min(360px, calc(100vw - 2.5rem));
+}
+
+/* ── Individual toast ── */
+.toast-item {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 0.65rem;
+
+  background: #131211;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-left-width: 3px;
+  border-radius: var(--radius-lg, 1rem);
+  padding: 0.8rem 0.9rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.03);
+
+  animation: toast-slide-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.toast-item.exiting {
+  animation: toast-slide-out 0.22s ease-in forwards;
+}
+
+/* ── Accent colors by type ── */
+.toast-item.error   { border-left-color: var(--color-error,   #ef4444); }
+.toast-item.success { border-left-color: var(--color-success, #22c55e); }
+.toast-item.warning { border-left-color: var(--color-warning, #f59e0b); }
+.toast-item.info    { border-left-color: var(--color-info,    #3b82f6); }
+
+/* ── Icon ── */
+.toast-icon {
+  font-size: 1rem;
+  line-height: 1.4;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* ── Message ── */
+.toast-message {
+  font-family: var(--font-sans, "Manrope", system-ui, sans-serif);
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-text, #ffffff);
+  margin: 0;
+  word-break: break-word;
+}
+
+/* ── Close button ── */
+.toast-close {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted, #555555);
+  font-size: 1rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.toast-close:hover {
+  color: var(--color-text-secondary, #aaaaaa);
+}
+
+/* ── Animations ── */
+@keyframes toast-slide-in {
+  from { opacity: 0; transform: translateX(20px) scale(0.97); }
+  to   { opacity: 1; transform: translateX(0)    scale(1);    }
+}
+
+@keyframes toast-slide-out {
+  from { opacity: 1; transform: translateX(0)    scale(1);    }
+  to   { opacity: 0; transform: translateX(20px) scale(0.96); }
+}

@@ -1,8 +1,10 @@
+/* ── Barber Sales / POS Terminal ── */
+
 .barber-sales-shell {
-  padding: 1.5rem 1.2rem 2rem;
+  padding: 1.5rem;
   min-height: 100vh;
-  background: #0a0a0a;
-  color: #ffffff;
+  background: var(--color-bg);
+  color: var(--color-text);
 }
 
 .barber-sales-header {
@@ -11,31 +13,37 @@
   align-items: flex-start;
   gap: 1rem;
   margin-bottom: 1.5rem;
-  padding: 1.25rem 1.3rem;
-  background: #111111;
-  border: 1px solid #222222;
-  border-radius: 0.75rem;
+  padding: 1.75rem;
+  background: linear-gradient(145deg, #131211 0%, #0f0e0d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
 .barber-sales-header h1 {
-  margin: 0.5rem 0 0;
-  color: #ffffff;
-  font-size: 2rem;
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2vw, 2.25rem);
+  color: var(--color-text);
+  line-height: var(--leading-tight);
 }
 
 .barber-sales-header p {
-  margin: 0.5rem 0 0;
-  color: #aaaaaa;
+  margin: 0.4rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
 }
 
 .section-tag {
-  margin: 0;
-  color: #C8A96E;
-  letter-spacing: 0.1em;
+  margin: 0 0 0.25rem;
+  font-size: var(--text-xs);
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  font-size: 0.8rem;
+  color: var(--color-gold);
+  font-weight: 800;
 }
 
+/* ── POS Layout ── */
 .product-sale-shell {
   display: grid;
   gap: 1.25rem;
@@ -44,137 +52,184 @@
 
 .sale-panel,
 .product-table-card {
-  background: #111111;
-  border: 1px solid #222222;
-  border-radius: 0.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   padding: 1.5rem;
-}
-
-.sale-panel label,
-.product-table-card h2 {
-  color: #ffffff;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .sale-panel label {
-  display: grid;
-  gap: 0.5rem;
-  font-size: 0.95rem;
-  color: #aaaaaa;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
 }
 
-.sale-panel input,
-.sale-panel select {
-  width: 100%;
-  padding: 0.6rem 0.8rem;
-  border-radius: 0.5rem;
-  border: 1px solid #333333;
-  background: #1a1a1a;
-  color: #ffffff;
-}
-
+/* ── Summary Card ── */
 .summary-card {
-  background: #0f0f0f;
-  border: 1px solid #222222;
-  border-radius: 0.75rem;
-  padding: 1rem;
+  background: rgba(200, 169, 110, 0.06);
+  border: 1px solid rgba(200, 169, 110, 0.15);
+  border-radius: var(--radius-md);
+  padding: 1.1rem;
   display: grid;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+  align-items: center;
 }
 
 .summary-card p {
   margin: 0;
-  color: #aaaaaa;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
 }
 
 .summary-card strong {
-  color: #ffffff;
-  font-size: 1.1rem;
+  color: var(--color-gold);
+  font-size: var(--text-xl);
+  font-family: var(--font-display);
+  font-weight: 700;
 }
 
-.button {
-  border-radius: 0.5rem;
-  padding: 0.6rem 1.1rem;
-  font: inherit;
-  cursor: pointer;
+/* ── Feedback Messages ── */
+.form-error {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  animation: msg-in 0.25s var(--ease-out);
 }
 
-.button-primary {
-  background: #C8A96E;
-  color: #000000;
+.toast-success {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  color: #86efac;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  animation: msg-in 0.25s var(--ease-out);
+}
+
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Record Button ── */
+.sale-panel .button.button-primary {
+  width: 100%;
+  height: var(--btn-height);
+  background: var(--color-gold);
+  color: #000;
   border: none;
+  border-radius: var(--btn-border-radius);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition:
+    background var(--duration-base) var(--ease-in-out),
+    box-shadow var(--duration-base) var(--ease-in-out),
+    transform var(--duration-fast) var(--ease-out);
+  margin-top: auto;
 }
 
-.button-secondary {
-  background: transparent;
-  color: #ffffff;
-  border: 1px solid #444444;
+.sale-panel .button.button-primary:hover:not(:disabled) {
+  background: var(--color-gold-light);
+  box-shadow: var(--shadow-gold);
+  transform: scale(1.02);
 }
 
-.button-tertiary {
-  background: rgba(255, 255, 255, 0.05);
-  color: #ffffff;
-  border: 1px solid #444444;
+.sale-panel .button.button-primary:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
+.sale-panel .button.button-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Sales Table Card ── */
 .product-table-card h2 {
   margin: 0;
-  color: #C8A96E;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-gold);
 }
 
 .product-table-card p {
-  margin: 0.5rem 0 1rem;
-  color: #aaaaaa;
+  margin: 0.25rem 0 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
 }
 
 .table-wrap {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
 }
 
 .sales-table {
   width: 100%;
   border-collapse: collapse;
-}
-
-.sales-table th,
-.sales-table td {
-  padding: 0.75rem 0;
-  text-align: left;
-  border-bottom: 1px solid #333333;
+  font-size: var(--text-sm);
 }
 
 .sales-table th {
-  color: #C8A96E;
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  color: var(--color-gold);
+  font-size: var(--text-xs);
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .sales-table td {
-  color: #ffffff;
-  padding-right: 1rem;
+  padding: 0.7rem 0.65rem;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  vertical-align: middle;
+}
+
+.sales-table tbody tr {
+  transition: background var(--duration-fast) var(--ease-in-out);
+}
+
+.sales-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.sales-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.015);
 }
 
 .cell-centered {
   text-align: center;
-  padding: 2rem;
-  color: #b0ad96;
+  padding: 2rem 1rem;
+  color: var(--color-text-muted);
 }
 
-.form-error {
-  margin: 0;
-  padding: 0.85rem 1rem;
-  border-radius: 0.75rem;
-  background: rgba(231, 76, 60, 0.18);
-  color: #f8d3d0;
-}
-
-.toast-success {
-  margin: 0.75rem 0 0;
-  padding: 0.85rem 1rem;
-  border-radius: 0.75rem;
-  background: rgba(40, 135, 80, 0.18);
-  color: #daf7d1;
-}
-
+/* ── Mobile ── */
 @media (max-width: 900px) {
   .product-sale-shell {
     grid-template-columns: 1fr;
@@ -182,6 +237,10 @@
 }
 
 @media (max-width: 640px) {
+  .barber-sales-shell {
+    padding: 1rem;
+  }
+
   .barber-sales-header {
     flex-direction: column;
     align-items: flex-start;

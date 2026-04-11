@@ -8,6 +8,7 @@ import {
 } from "../../services/appointmentsService";
 import { getProductsForSale } from "../../services/productService";
 import { supabase } from "../../services/supabaseClient";
+import RescheduleModal from "../common/RescheduleModal";
 
 const STATUS_LABELS = {
   pending: "Pending",
@@ -44,6 +45,7 @@ export default function BarberCalendarView({ barberId }) {
   const [historyModal, setHistoryModal] = useState({ open: false, appointment: null, history: null, loading: false });
   const [notificationPermission, setNotificationPermission] = useState("default");
   const [pushMessage, setPushMessage] = useState("");
+  const [rescheduleId, setRescheduleId] = useState(null);
 
   const loadData = async () => {
     if (!barberId) return;
@@ -336,6 +338,15 @@ export default function BarberCalendarView({ barberId }) {
                   </button>
                 ) : null}
 
+                {appointment.status === "pending" || appointment.status === "confirmed" ? (
+                  <button
+                    style={{ padding: "0.65rem 1rem", borderRadius: "0.75rem", border: "none", background: "#c8a96e", color: "#0a0a0a", cursor: "pointer", fontWeight: 700 }}
+                    onClick={() => setRescheduleId(appointment.id)}
+                  >
+                    Reschedule
+                  </button>
+                ) : null}
+
                 {appointment.customer_phone ? (
                   <button
                     style={{ padding: "0.65rem 1rem", borderRadius: "0.75rem", border: "1px solid #8e44ad", background: "white", color: "#8e44ad", cursor: "pointer" }}
@@ -416,6 +427,14 @@ export default function BarberCalendarView({ barberId }) {
             </div>
           </div>
         </div>
+      ) : null}
+
+      {rescheduleId ? (
+        <RescheduleModal
+          appointmentId={rescheduleId}
+          onConfirm={() => { setRescheduleId(null); loadData(); }}
+          onClose={() => setRescheduleId(null)}
+        />
       ) : null}
 
       {historyModal.open ? (

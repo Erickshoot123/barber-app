@@ -90,6 +90,9 @@ export async function bookAppointment({
   });
 
   if (rpc.error) {
+    // Full error dump — always visible so we can diagnose Supabase RPC issues
+    console.error("[book_appointment] RPC error (full):", JSON.stringify(rpc.error, null, 2));
+    console.error("[book_appointment] code:", rpc.error.code, "| message:", rpc.error.message, "| details:", rpc.error.details, "| hint:", rpc.error.hint);
     logError("Error book_appointment RPC", rpc.error);
     if (rpc.error.message?.includes("Horario ocupado")) {
       return { success: false, conflict: true, message: "Time slot is already booked. Please choose another time." };
@@ -108,26 +111,68 @@ export async function bookAppointment({
   return { success: true, conflict: false, appointmentId: rpc.data.appointment_id };
 }
 
-export async function getAvailableSlots(barberId, appointmentDate, allSlots = null) {
+export async function getAvailableSlots(barberId, appointmentDate, allSlots = null, serviceDuration = 30, excludeAppointmentId = null) {
   assertSupabase();
 
   const fallbackSlots = ["09:00", "10:30", "12:00", "14:30", "16:00", "18:00"];
   const candidateSlots = Array.isArray(allSlots) && allSlots.length > 0 ? allSlots : fallbackSlots;
 
-  const { data, error } = await supabase
+  let appointmentsQuery = supabase
     .from("appointments")
     .select("appointment_time")
     .eq("barber_id", barberId)
     .eq("appointment_date", appointmentDate)
     .neq("status", "cancelled");
 
-  if (error) {
-    logError("Error getAvailableSlots", error);
+  if (excludeAppointmentId && excludeAppointmentId !== "undefined") {
+    appointmentsQuery = appointmentsQuery.neq("id", excludeAppointmentId);
+  }
+
+  // Run appointments and blocked_slots queries in parallel.
+  // blocked_slots degrades gracefully if the table doesn't exist yet.
+  const blockedPromise = supabase
+    .from("blocked_slots")
+    .select("start_time, end_time")
+    .eq("date", appointmentDate)
+    .or(`barber_id.eq.${barberId},barber_id.is.null`)
+    .then((r) => r)
+    .catch(() => ({ data: [], error: null }));
+
+  const [appointmentsResult, blockedResult] = await Promise.all([
+    appointmentsQuery,
+    blockedPromise
+  ]);
+
+  if (appointmentsResult.error) {
+    logError("Error getAvailableSlots", appointmentsResult.error);
     throw new Error("Unable to load available time slots.");
   }
 
-  const bookedTimes = (data ?? []).map((item) => item.appointment_time);
-  return candidateSlots.filter((slot) => !bookedTimes.includes(slot));
+  if (blockedResult.error) {
+    logError("Error getAvailableSlots blocked_slots", blockedResult.error);
+  }
+
+  const toMinutes = (timeStr) => {
+    const [h, m] = String(timeStr).split(":").map(Number);
+    return h * 60 + m;
+  };
+
+  const bookedIntervals = (appointmentsResult.data ?? []).map((item) => ({
+    start: toMinutes(item.appointment_time),
+    end: toMinutes(item.appointment_time) + serviceDuration
+  }));
+
+  const blockedIntervals = (blockedResult.data ?? []).map((item) => ({
+    start: toMinutes(item.start_time),
+    end: toMinutes(item.end_time)
+  }));
+
+  return candidateSlots.filter((slot) => {
+    const slotStart = toMinutes(slot);
+    const slotEnd = slotStart + serviceDuration;
+    const overlaps = ({ start, end }) => slotStart < end && slotEnd > start;
+    return !bookedIntervals.some(overlaps) && !blockedIntervals.some(overlaps);
+  });
 }
 
 export async function createGuestAppointment(payload) {
@@ -239,7 +284,7 @@ export async function getAppointmentDetails(appointmentId) {
 
   const { data, error } = await supabase
     .from("appointments")
-    .select(`id, appointment_date, appointment_time, status, customer_name, customer_phone, total_price, service_id, services(name)`)
+    .select(`id, barber_id, appointment_date, appointment_time, status, customer_name, customer_phone, total_price, service_id, services(name, duration_minutes)`)
     .eq("id", appointmentId)
     .maybeSingle();
 
@@ -255,8 +300,32 @@ export async function getAppointmentDetails(appointmentId) {
   return {
     ...data,
     serviceName: data.services?.name ?? "Service",
+    durationMinutes: Number(data.services?.duration_minutes ?? 30),
     appointmentTime: data.appointment_time
   };
+}
+
+export async function rescheduleAppointment(appointmentId, newDate, newTime) {
+  assertSupabase();
+
+  const { data, error } = await supabase
+    .from("appointments")
+    .update({ appointment_date: newDate, appointment_time: newTime })
+    .eq("id", appointmentId)
+    .in("status", ["pending", "confirmed"])
+    .select("id, appointment_date, appointment_time, status")
+    .maybeSingle();
+
+  if (error) {
+    logError("Error rescheduleAppointment", error);
+    throw error;
+  }
+
+  if (!data) {
+    throw new Error("Appointment not found or cannot be rescheduled in its current status.");
+  }
+
+  return data;
 }
 
 export async function getGuestCustomerHistory(customerPhone, excludeAppointmentId = null) {
@@ -345,7 +414,7 @@ export async function updateAppointmentStatus(appointmentId, status) {
 export async function updateAppointmentStatusAdmin(appointmentId, newStatus) {
   assertSupabase();
 
-  const validStatuses = ["pending", "confirmed", "done", "cancelled"];
+  const validStatuses = ["pending", "confirmed", "in_chair", "completed", "no_show", "cancelled"];
   if (!validStatuses.includes(newStatus)) {
     throw new Error("Invalid appointment status.");
   }
@@ -363,6 +432,88 @@ export async function updateAppointmentStatusAdmin(appointmentId, newStatus) {
   }
 
   return data;
+}
+
+export async function getAllBarbers() {
+  assertSupabase();
+
+  const { data, error } = await supabase
+    .from("barbers")
+    .select("id, name")
+    .order("name", { ascending: true });
+
+  if (error) {
+    logError("Error getAllBarbers", error);
+    throw error;
+  }
+
+  return data ?? [];
+}
+
+export async function getAppointmentsFiltered({
+  startDate,
+  endDate,
+  barberId = null,
+  status = null,
+  search = "",
+  page = 1,
+  pageSize = 20
+}) {
+  assertSupabase();
+
+  const from = (page - 1) * pageSize;
+  const to = from + pageSize - 1;
+
+  let query = supabase
+    .from("appointments")
+    .select(
+      `id,
+       appointment_date,
+       appointment_time,
+       status,
+       customer_name,
+       customer_phone,
+       total_price,
+       barber_id,
+       guest_customers(name),
+       services(name),
+       barbers(name)`,
+      { count: "exact" }
+    )
+    .gte("appointment_date", startDate)
+    .lte("appointment_date", endDate)
+    .order("appointment_date", { ascending: false })
+    .order("appointment_time", { ascending: false })
+    .range(from, to);
+
+  if (barberId) query = query.eq("barber_id", barberId);
+  if (status) query = query.eq("status", status);
+  if (search && search.trim()) {
+    const s = search.trim();
+    query = query.or(`customer_name.ilike.%${s}%,customer_phone.ilike.%${s}%`);
+  }
+
+  const { data, error, count } = await query;
+
+  if (error) {
+    logError("Error getAppointmentsFiltered", error);
+    throw new Error("Unable to load appointment history.");
+  }
+
+  return {
+    data: (data ?? []).map((a) => ({
+      id: a.id,
+      appointmentDate: a.appointment_date,
+      appointmentTime: (a.appointment_time ?? "").slice(0, 5),
+      status: a.status,
+      customerName: a.guest_customers?.name ?? a.customer_name ?? "Customer",
+      customerPhone: a.customer_phone ?? "—",
+      serviceName: a.services?.name ?? "—",
+      barberName: a.barbers?.name ?? "—",
+      totalPrice: Number(a.total_price ?? 0)
+    })),
+    totalCount: count ?? 0
+  };
 }
 
 export async function completeAppointmentWithProductSales(appointmentId, productItems) {

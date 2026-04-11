@@ -1,0 +1,285 @@
+/* ── Barber Stats page — extends admin-finance.css ── */
+
+/* ── Barber cards list ── */
+.barber-stats-list {
+  display: grid;
+  gap: 0.625rem;
+}
+
+/* ── Individual barber card ── */
+.barber-stat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--duration-base) var(--ease-in-out),
+    box-shadow var(--duration-base) var(--ease-in-out);
+}
+
+.barber-stat-card.is-expanded {
+  border-color: rgba(200, 169, 110, 0.35);
+  box-shadow: 0 0 0 1px rgba(200, 169, 110, 0.1), var(--shadow-card);
+}
+
+/* ── Clickable header row ── */
+.barber-stat-header {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr) auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 1.25rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--duration-fast) var(--ease-in-out);
+}
+
+.barber-stat-header:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ── Barber identity (avatar + name) ── */
+.barber-stat-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.barber-stat-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(200, 169, 110, 0.12);
+  color: var(--color-gold);
+  font-size: 0.7rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  border: 1px solid rgba(200, 169, 110, 0.2);
+}
+
+.barber-stat-name {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Individual metric cell ── */
+.barber-stat-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.barber-stat-metric--service {
+  /* last metric before chevron — slightly wider for service name */
+  min-width: 120px;
+}
+
+.bsm-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.bsm-value {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bsm-gold {
+  color: var(--color-gold);
+}
+
+.bsm-warn {
+  color: var(--color-warning);
+}
+
+.bsm-service {
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Expand/collapse chevron ── */
+.barber-stat-chevron {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  transition: transform var(--duration-base) var(--ease-in-out), color var(--duration-base);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.barber-stat-chevron.open {
+  transform: rotate(180deg);
+  color: var(--color-gold);
+}
+
+/* ── Detail panel (expanded) ── */
+.barber-stat-detail {
+  border-top: 1px solid var(--color-border);
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.015);
+  animation: detail-in 0.2s var(--ease-out);
+}
+
+@keyframes detail-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Detail grid (3 columns on wide, stack on mobile) ── */
+.barber-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* ── Section inside detail ── */
+.barber-detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.barber-detail-section--peak {
+  /* peak section is narrower, keep it at end */
+}
+
+.barber-detail-heading {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-secondary);
+}
+
+/* ── Detail table min-width override ── */
+.barber-detail-table {
+  min-width: 0;
+}
+
+/* ── Status indicator dots ── */
+.barber-status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  background: var(--color-text-muted);
+}
+
+.barber-status-dot.status-completed { background: var(--color-success); }
+.barber-status-dot.status-cancelled { background: var(--color-error); }
+.barber-status-dot.status-noshow    { background: var(--color-warning); }
+
+/* ── Services mini-chart inside detail (override chart-row sizing) ── */
+.barber-chart-row {
+  grid-template-columns: 1fr 1fr 40px !important;
+}
+
+.barber-chart-row > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--text-xs);
+}
+
+/* ── Peak demand list ── */
+.barber-peak-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin: 0;
+}
+
+.barber-peak-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.barber-peak-item dt {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--color-text-muted);
+}
+
+.barber-peak-item dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-gold);
+}
+
+/* ── Empty state ── */
+.barber-stats-empty {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin: 0;
+  padding: 0.5rem 0;
+}
+
+.barber-detail-empty {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .barber-stat-header {
+    grid-template-columns: 1fr 1fr auto auto;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+  }
+
+  /* Hide avg ticket and cancel rate columns on narrow screens; show in detail */
+  .barber-stat-metric:nth-child(4),
+  .barber-stat-metric:nth-child(5),
+  .barber-stat-metric--service {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .barber-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .barber-stat-header {
+    grid-template-columns: 1fr 1fr auto;
+  }
+
+  .barber-stat-metric:nth-child(3) {
+    display: none;
+  }
+}

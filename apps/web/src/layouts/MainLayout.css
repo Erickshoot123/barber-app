@@ -31,3 +31,42 @@
     padding: var(--space-4) var(--space-4);
   }
 }
+
+/* ── Site footer (public layout only) ── */
+.main-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--color-border, #222222);
+  background: var(--color-bg-primary, #0a0a0a);
+}
+
+.main-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.25rem var(--space-6, 1.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.main-footer-copy {
+  font-size: var(--text-xs, 0.75rem);
+  color: var(--color-text-muted, #555555);
+}
+
+.main-footer-nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.main-footer-nav a {
+  font-size: var(--text-xs, 0.75rem);
+  color: var(--color-text-muted, #555555);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.main-footer-nav a:hover {
+  color: var(--color-gold, #c8a96e);
+}

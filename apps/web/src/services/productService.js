@@ -2,27 +2,44 @@ import { supabase } from "./supabaseClient";
 
 const STORAGE_BUCKET = "product-images";
 
-export async function uploadProductImage(file) {
+export async function uploadProductImage(productId, file) {
   if (!supabase || !file) return null;
 
-  const safeName = `${Date.now()}_${file.name.replace(/\s+/g, "_")}`;
-  const { data, error } = await supabase.storage
+  const ext = file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "");
+  const safePath = `products/${productId}/${Date.now()}.${ext}`;
+
+  const { error: uploadError } = await supabase.storage
     .from(STORAGE_BUCKET)
-    .upload(safeName, file, { cacheControl: "3600", upsert: false });
+    .upload(safePath, file, { cacheControl: "3600", upsert: false });
 
-  if (error) {
-    throw error;
-  }
+  if (uploadError) throw uploadError;
 
-  const { data: publicData, error: publicError } = supabase.storage
+  const { data: publicData } = supabase.storage
     .from(STORAGE_BUCKET)
-    .getPublicUrl(safeName);
-
-  if (publicError) {
-    throw publicError;
-  }
+    .getPublicUrl(safePath);
 
   return publicData?.publicUrl ?? null;
+}
+
+export async function deleteProductImage(imageUrl) {
+  if (!supabase || !imageUrl) return;
+
+  // Extract storage path from the public URL
+  // URL shape: https://<ref>.supabase.co/storage/v1/object/public/product-images/<path>
+  const marker = `/${STORAGE_BUCKET}/`;
+  const idx = imageUrl.indexOf(marker);
+  if (idx === -1) return;
+
+  const storagePath = imageUrl.slice(idx + marker.length);
+
+  const { error } = await supabase.storage
+    .from(STORAGE_BUCKET)
+    .remove([storagePath]);
+
+  if (error) {
+    // Non-fatal: log but don't throw so product deletion still succeeds
+    if (import.meta.env.DEV) console.warn("deleteProductImage:", error.message);
+  }
 }
 
 export async function getProducts() {
@@ -108,21 +125,28 @@ export async function getBarberByUserId(userId) {
 export async function createProduct(payload) {
   if (!supabase) return null;
 
-  const { data, error } = await supabase.from("products").insert([payload]);
-  if (error) {
-    throw error;
-  }
-  return data?.[0] ?? null;
+  const { data, error } = await supabase
+    .from("products")
+    .insert([payload])
+    .select()
+    .single();
+
+  if (error) throw error;
+  return data;
 }
 
 export async function updateProduct(id, payload) {
   if (!supabase) return null;
 
-  const { data, error } = await supabase.from("products").update(payload).eq("id", id);
-  if (error) {
-    throw error;
-  }
-  return data?.[0] ?? null;
+  const { data, error } = await supabase
+    .from("products")
+    .update(payload)
+    .eq("id", id)
+    .select()
+    .single();
+
+  if (error) throw error;
+  return data;
 }
 
 export async function deleteProduct(id) {

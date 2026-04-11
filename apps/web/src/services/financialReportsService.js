@@ -61,7 +61,7 @@ export async function getDailyCashCut() {
     .from("appointments")
     .select("total_price")
     .eq("appointment_date", today)
-    .eq("status", "done")
+    .eq("status", "completed")
 
   if (error) {
     throw error;
@@ -88,7 +88,7 @@ export async function getRevenueSummaryByRange(rangeKey = "semanal") {
   const { data, error } = await supabase
     .from("appointments")
     .select("appointment_date, total_price")
-    .eq("status", "done")
+    .eq("status", "completed")
     .gte("appointment_date", startDate)
     .lte("appointment_date", endDate)
     .order("appointment_date", { ascending: true });
@@ -160,7 +160,7 @@ export async function getBarberPayoutRange(barberId, startDate, endDate) {
     .from("appointments")
     .select("total_price")
     .eq("barber_id", barberId)
-    .eq("status", "done")
+    .eq("status", "completed")
     .gte("appointment_date", startDate)
     .lte("appointment_date", endDate)
 

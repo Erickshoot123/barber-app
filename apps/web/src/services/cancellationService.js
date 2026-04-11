@@ -23,7 +23,7 @@ export async function getAppointmentByToken(token) {
     )
     .eq("cancellation_token", token)
     .neq("status", "cancelled")
-    .neq("status", "done")
+    .neq("status", "completed")
     .maybeSingle();
 
   if (error) {

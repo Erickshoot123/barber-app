@@ -42,8 +42,6 @@ export default function Login() {
     } catch (error) {
       console.error("Sign-in error:", error);
       setErrorMessage(error?.message || "Unable to sign in. Check your credentials.");
-    } finally {
-      // El estado loading se controla en AuthContext.
     }
   };
 
@@ -63,6 +61,7 @@ export default function Login() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
+              autoComplete="email"
             />
           </div>
 
@@ -75,15 +74,23 @@ export default function Login() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
+              autoComplete="current-password"
             />
           </div>
 
           <button type="submit" disabled={loading} className="login-button">
-            {loading ? "Loading..." : "Sign In"}
+            {loading ? (
+              <>
+                <span className="btn-spinner" aria-hidden="true" />
+                Signing in…
+              </>
+            ) : (
+              "Sign In"
+            )}
           </button>
 
           {errorMessage ? (
-            <p role="alert" style={{ color: "#ef4444", marginTop: "0.75rem" }}>
+            <p role="alert" className="login-error">
               {errorMessage}
             </p>
           ) : null}

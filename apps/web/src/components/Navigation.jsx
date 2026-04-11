@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useAuth } from "../context/AuthContext";
+import { useNotifications } from "../context/NotificationsContext";
 import "./Navigation.css";
 
 gsap.registerPlugin(useGSAP);
@@ -15,9 +16,13 @@ const PUBLIC_NAV_ITEMS = [
 const ADMIN_NAV_ITEMS = [
   { id: "panel", label: "Admin Dashboard", path: "/admin" },
   { id: "reportes", label: "Financial Reports", path: "/admin/reportes" },
+  { id: "estadisticas-barberos", label: "Barber Stats", path: "/admin/estadisticas-barberos" },
+  { id: "ventas", label: "Sales", path: "/admin/ventas" },
   { id: "servicios", label: "Services", path: "/admin/servicios" },
   { id: "productos", label: "Products", path: "/admin/productos" },
   { id: "barberos", label: "Barbers", path: "/admin/barberos" },
+  { id: "clientes", label: "Clients", path: "/admin/clientes" },
+  { id: "horarios", label: "Blocked Schedules", path: "/admin/horarios-bloqueados" },
   { id: "configuracion", label: "Configuration", path: "/admin/configuracion" }
 ];
 
@@ -34,6 +39,7 @@ export default function Navigation() {
   const location = useLocation();
   const navigate = useNavigate();
   const { isAuthenticated, isAdmin, isBarber, logout, logoutLoading } = useAuth();
+  const { unseenCount } = useNotifications();
   const [toast, setToast] = useState(null);
 
   useEffect(() => {
@@ -179,24 +185,48 @@ export default function Navigation() {
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
+          style={{ position: "relative" }}
         >
           <span />
           <span />
           <span />
+          {isAdmin && unseenCount > 0 ? (
+            <span className="hamburger-badge" aria-label={`${unseenCount} new appointments`}>
+              {unseenCount > 99 ? "99+" : unseenCount}
+            </span>
+          ) : null}
         </button>
 
         <nav ref={navMenuRef} className={`nav-menu ${isOpen ? "active" : ""}`}>
+          {isAuthenticated ? (
+            <div className="nav-role-badge">
+              <div className="nav-role-avatar">
+                {isAdmin ? "AD" : "BR"}
+              </div>
+              <span className="nav-role-label">
+                {isAdmin ? "Admin" : "Barber"}
+              </span>
+            </div>
+          ) : null}
+
           <ul className="nav-list">
             {navItems.map((item) => {
               const isActive = location.pathname === item.path;
+              const showBadge = isAdmin && item.id === "panel" && unseenCount > 0;
               return (
                 <li key={item.id}>
                   <Link
                     to={item.path}
                     className={`nav-link ${isActive ? "active" : ""}`}
                     onClick={handleMenuClose}
+                    style={showBadge ? { display: "flex", alignItems: "center", gap: "0.5rem" } : undefined}
                   >
                     {item.label}
+                    {showBadge ? (
+                      <span className="nav-notif-badge">
+                        {unseenCount > 99 ? "99+" : unseenCount}
+                      </span>
+                    ) : null}
                   </Link>
                 </li>
               );

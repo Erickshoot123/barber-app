@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   createGuestAppointment,
   getBarbersCatalog,
@@ -41,13 +42,8 @@ export default function BookingWizard() {
   const { config, loading: configLoading, error: configError } = useBarbershopConfig();
 
   const WORKING_DAYS_LABELS = {
-    0: "Sunday",
-    1: "Monday",
-    2: "Tuesday",
-    3: "Wednesday",
-    4: "Thursday",
-    5: "Friday",
-    6: "Saturday"
+    0: "Sunday", 1: "Monday", 2: "Tuesday", 3: "Wednesday",
+    4: "Thursday", 5: "Friday", 6: "Saturday"
   };
 
   const formatTimeValue = (timeValue) => {
@@ -67,16 +63,11 @@ export default function BookingWizard() {
     const start = formatTimeValue(configData.open_time);
     const end = formatTimeValue(configData.close_time);
     const duration = Number(configData.slot_duration_minutes ?? 60);
-
-    if (start === null || end === null || duration <= 0 || start >= end) {
-      return [];
-    }
-
+    if (start === null || end === null || duration <= 0 || start >= end) return [];
     const slots = [];
     for (let current = start; current + duration <= end; current += duration) {
       slots.push(formatMinutesToTime(current));
     }
-
     return slots;
   };
 
@@ -93,7 +84,6 @@ export default function BookingWizard() {
       setForm((previous) => ({ ...previous, date: "", time: "" }));
       return;
     }
-
     setDateError("");
     updateField("date", nextDate);
   };
@@ -112,7 +102,6 @@ export default function BookingWizard() {
           getServicesCatalog(),
           getBarbersCatalog()
         ]);
-
         setServices(servicesCatalog);
         setBarbers(barbersCatalog);
         setHasServiceError(false);
@@ -124,7 +113,6 @@ export default function BookingWizard() {
         setBarbers([]);
       }
     };
-
     loadCatalogs();
   }, [retryTrigger]);
 
@@ -133,19 +121,16 @@ export default function BookingWizard() {
 
   const canContinue = useMemo(() => {
     if (step === 1) {
-      return Boolean(form.customerName.trim() && form.customerEmail.trim() && isEmailValid && form.customerPhone.trim() && isPhoneValid);
+      return Boolean(
+        form.customerName.trim() &&
+        form.customerEmail.trim() && isEmailValid &&
+        form.customerPhone.trim() && isPhoneValid
+      );
     }
-
-    if (step === 2) {
-      return Boolean(form.serviceId);
-    }
-
-    if (step === 3) {
-      return Boolean(form.date && form.time);
-    }
-
+    if (step === 2) return Boolean(form.serviceId);
+    if (step === 3) return Boolean(form.date && form.time);
     return true;
-  }, [form, step]);
+  }, [form, step, isEmailValid, isPhoneValid]);
 
   const updateField = (key, value) => {
     setForm((previous) => ({ ...previous, [key]: value }));
@@ -176,26 +161,23 @@ export default function BookingWizard() {
         setSlotsError("");
         return;
       }
-
       if (!isDateAllowed(form.date)) {
         setAvailableSlots([]);
         setSlotsError("The selected date is not available.");
         return;
       }
-
       const generatedSlots = createSlotsFromConfig(config);
       if (generatedSlots.length === 0) {
         setAvailableSlots([]);
         setSlotsError("Unable to generate the barbershop schedule.");
         return;
       }
-
       setSlotsLoading(true);
       setSlotsError("");
       setForm((previous) => ({ ...previous, time: "" }));
-
       try {
-        const slots = await getAvailableSlots(form.barberId, form.date, generatedSlots);
+        const duration = selectedService?.durationMinutes ?? 30;
+        const slots = await getAvailableSlots(form.barberId, form.date, generatedSlots, duration);
         setAvailableSlots(slots.length > 0 ? slots : []);
       } catch (error) {
         console.error("Error loading available slots:", error);
@@ -205,18 +187,13 @@ export default function BookingWizard() {
         setSlotsLoading(false);
       }
     };
-
     loadSlots();
-  }, [form.barberId, form.date, config]);
+  }, [form.barberId, form.date, form.serviceId, config]);
 
   const handleConfirmAppointment = async () => {
-    if (!canContinue) {
-      return;
-    }
-
+    if (!canContinue) return;
     setSubmitting(true);
     setErrorMessage("");
-
     try {
       const createdAppointment = await createGuestAppointment({
         customerName: form.customerName,
@@ -228,7 +205,6 @@ export default function BookingWizard() {
         time: form.time,
         price: selectedService?.price ?? 0
       });
-
       setConfirmation(createdAppointment);
       setSuccessMessage("Done! Your booking is saved and you will receive a confirmation email shortly.");
       setStep(4);
@@ -263,7 +239,7 @@ export default function BookingWizard() {
           <li data-active={step === 1 || undefined}>1. Customer</li>
           <li data-active={step === 2 || undefined}>2. Service</li>
           <li data-active={step === 3 || undefined}>3. Schedule</li>
-          <li data-active={step === 4 || undefined}>4. Confirmation</li>
+          <li data-active={step === 4 || undefined}>4. Confirmed</li>
         </ol>
 
         {step === 1 && (
@@ -298,20 +274,34 @@ export default function BookingWizard() {
                 <input
                   type="tel"
                   value={form.customerPhone}
-                  placeholder="e.g. +5215512345678"
+                  placeholder="e.g. +15551234567"
                   onChange={(event) => updateField("customerPhone", event.target.value)}
                 />
                 {!isPhoneValid && form.customerPhone.trim() ? (
-                  <span className="field-hint error">Phone must be in E.164 format, e.g. +5215512345678</span>
+                  <span className="field-hint error">Phone must be in E.164 format, e.g. +15551234567</span>
                 ) : null}
               </label>
             </div>
+            <p style={{ margin: "0.75rem 0 0", fontSize: "var(--text-xs)", color: "var(--color-text-muted)", lineHeight: "1.6" }}>
+              By continuing you agree to our{" "}
+              <Link to="/terms-of-service" style={{ color: "var(--color-gold)", textDecoration: "underline", textUnderlineOffset: "2px" }}>
+                Terms of Service
+              </Link>{" "}
+              and{" "}
+              <Link to="/privacy-policy" style={{ color: "var(--color-gold)", textDecoration: "underline", textUnderlineOffset: "2px" }}>
+                Privacy Policy
+              </Link>.
+            </p>
           </fieldset>
         )}
 
         {step === 2 && (
           <fieldset className="wizard-panel">
             <legend>Select service and barber</legend>
+
+            <p style={{ margin: "0 0 0.65rem", fontSize: "var(--text-xs)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-text-secondary)" }}>
+              Services
+            </p>
             <div className="option-grid">
               {services.map((service) => (
                 <button
@@ -321,12 +311,16 @@ export default function BookingWizard() {
                   data-selected={form.serviceId === service.id || undefined}
                   onClick={() => updateField("serviceId", service.id)}
                 >
-                  {service.name} - ${service.price}
+                  <span style={{ display: "block", fontWeight: 700, color: "inherit" }}>{service.name}</span>
+                  <span style={{ display: "block", marginTop: "0.25rem", fontSize: "var(--text-sm)", color: "var(--color-gold)" }}>${service.price}</span>
                 </button>
               ))}
             </div>
 
-            <div className="option-grid" style={{ marginTop: "0.75rem" }}>
+            <p style={{ margin: "1.25rem 0 0.65rem", fontSize: "var(--text-xs)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-text-secondary)" }}>
+              Barber
+            </p>
+            <div className="option-grid">
               {barbers.map((barber) => (
                 <button
                   type="button"
@@ -335,6 +329,21 @@ export default function BookingWizard() {
                   data-selected={form.barberId === barber.id || undefined}
                   onClick={() => updateField("barberId", barber.id)}
                 >
+                  <span style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    width: 36,
+                    height: 36,
+                    borderRadius: "50%",
+                    background: "rgba(200,169,110,0.15)",
+                    color: "var(--color-gold)",
+                    fontSize: "0.75rem",
+                    fontWeight: 800,
+                    margin: "0 auto 0.4rem",
+                  }}>
+                    {barber.name.slice(0, 2).toUpperCase()}
+                  </span>
                   {barber.name}
                 </button>
               ))}
@@ -345,7 +354,7 @@ export default function BookingWizard() {
         {step === 3 && (
           <fieldset className="wizard-panel">
             <legend>Choose date and time</legend>
-            <div className="form-grid">
+            <div className="form-grid" style={{ gridTemplateColumns: "1fr" }}>
               <label>
                 Date
                 <input
@@ -356,63 +365,64 @@ export default function BookingWizard() {
                 />
                 {dateError ? <span className="field-hint error">{dateError}</span> : null}
               </label>
-
-              <label>
-                Available time
-                <select
-                  value={form.time}
-                  onChange={(event) => updateField("time", event.target.value)}
-                  disabled={slotsLoading || availableSlots.length === 0 || !!dateError || configLoading}
-                >
-                  <option value="">Select a time</option>
-                  {availableSlots.map((time) => (
-                    <option key={time} value={time}>
-                      {time}
-                    </option>
-                  ))}
-                </select>
-              </label>
             </div>
-            {configLoading ? (
-              <p style={{ marginTop: "1rem", color: "#666" }}>Loading barbershop configuration...</p>
-            ) : slotsLoading ? (
-              <p style={{ marginTop: "1rem", color: "#666" }}>Loading availability...</p>
-            ) : availableSlots.length === 0 ? (
-              <p style={{ marginTop: "1rem", color: "#c0392b" }}>No available times for this date.</p>
-            ) : null}
-            {slotsError ? <p style={{ marginTop: "1rem", color: "#c0392b" }}>{slotsError}</p> : null}
+
             {config && Array.isArray(config.working_days) ? (
-              <p style={{ marginTop: "1rem", color: "#999" }}>
-                Working days: {config.working_days.map((day) => WORKING_DAYS_LABELS[day]).join(", ")}.
+              <p style={{ marginTop: "0.75rem", fontSize: "var(--text-xs)", color: "var(--color-text-muted)" }}>
+                Open: {config.working_days.map((day) => WORKING_DAYS_LABELS[day]).join(", ")}
               </p>
+            ) : null}
+
+            {form.date && !dateError ? (
+              <>
+                <p style={{ margin: "1.25rem 0 0.5rem", fontSize: "var(--text-xs)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-text-secondary)" }}>
+                  Available times
+                </p>
+                {configLoading || slotsLoading ? (
+                  <p style={{ fontSize: "var(--text-sm)", color: "var(--color-text-muted)" }}>Loading availability…</p>
+                ) : slotsError ? (
+                  <p style={{ fontSize: "var(--text-sm)", color: "var(--color-error)" }}>{slotsError}</p>
+                ) : availableSlots.length === 0 ? (
+                  <p style={{ fontSize: "var(--text-sm)", color: "var(--color-error)" }}>No available times for this date.</p>
+                ) : (
+                  <div className="slot-grid">
+                    {availableSlots.map((time) => (
+                      <button
+                        key={time}
+                        type="button"
+                        className={`slot-btn${form.time === time ? " slot-selected" : ""}`}
+                        onClick={() => updateField("time", time)}
+                      >
+                        {time}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </>
             ) : null}
           </fieldset>
         )}
 
         {step === 4 && (
           <section className="wizard-panel" aria-live="polite">
-            <h3>Booking confirmed</h3>
-            <p>
-              <strong>Customer:</strong> {form.customerName}
-            </p>
-            <p>
-              <strong>Phone:</strong> {form.customerPhone}
-            </p>
-            <p>
-              <strong>Service:</strong> {selectedService?.name || "Service"}
-            </p>
-            <p>
-              <strong>Barber:</strong> {selectedBarber?.name || "TBA"}
-            </p>
-            <p>
-              <strong>Date:</strong> {confirmation?.appointmentDate || form.date} at{" "}
-              {confirmation?.appointmentTime || form.time}
-            </p>
-            <p>
-              <strong>Total:</strong> ${confirmation?.totalPrice ?? selectedService?.price ?? 0}
-            </p>
+            <h3>Booking confirmed ✓</h3>
+            <div style={{ display: "grid", gap: "0.6rem", marginBottom: "1rem" }}>
+              {[
+                ["Customer", form.customerName],
+                ["Phone", form.customerPhone],
+                ["Service", selectedService?.name || "Service"],
+                ["Barber", selectedBarber?.name || "TBA"],
+                ["Date & Time", `${confirmation?.appointmentDate || form.date} at ${confirmation?.appointmentTime || form.time}`],
+                ["Total", `$${confirmation?.totalPrice ?? selectedService?.price ?? 0}`],
+              ].map(([label, value]) => (
+                <div key={label} style={{ display: "flex", justifyContent: "space-between", padding: "0.5rem 0", borderBottom: "1px solid var(--color-border)", fontSize: "var(--text-sm)" }}>
+                  <span style={{ color: "var(--color-text-secondary)" }}>{label}</span>
+                  <strong style={{ color: "var(--color-text)" }}>{value}</strong>
+                </div>
+              ))}
+            </div>
             {successMessage ? <p className="confirmation-note">{successMessage}</p> : null}
-            <button type="button" className="reset-button" onClick={resetWizard}>
+            <button type="button" className="reset-button" style={{ marginTop: "1rem" }} onClick={resetWizard}>
               Create another booking
             </button>
           </section>
@@ -421,9 +431,14 @@ export default function BookingWizard() {
         {errorMessage ? <p className="wizard-error">{errorMessage}</p> : null}
 
         <div className="wizard-actions">
-          <button type="button" onClick={() => setStep((previous) => Math.max(previous - 1, 1))}>
-            Back
-          </button>
+          {step > 1 && step < 4 ? (
+            <button type="button" onClick={() => setStep((previous) => Math.max(previous - 1, 1))}>
+              ← Back
+            </button>
+          ) : (
+            <span />
+          )}
+
           {step < 3 ? (
             <button
               type="button"
@@ -431,9 +446,10 @@ export default function BookingWizard() {
               onClick={() => setStep((previous) => Math.min(previous + 1, 4))}
               disabled={!canContinue}
             >
-              Continue
+              Continue →
             </button>
           ) : null}
+
           {step === 3 ? (
             <button
               type="button"
@@ -441,7 +457,7 @@ export default function BookingWizard() {
               onClick={handleConfirmAppointment}
               disabled={!canContinue || submitting}
             >
-              {submitting ? "Saving..." : "Confirm Appointment"}
+              {submitting ? "Saving…" : "Confirm Appointment"}
             </button>
           ) : null}
         </div>

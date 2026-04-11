@@ -2,7 +2,7 @@
 CREATE OR REPLACE FUNCTION public.send_appointment_confirmation_trigger()
 RETURNS trigger AS $$
 DECLARE
-  endpoint TEXT := 'https://YOUR_PROJECT_REF.functions.supabase.co/send-appointment-confirmation';
+  endpoint TEXT := 'https://aglkojxywicbqtwwxqlk.supabase.co/functions/v1/send-appointment-confirmation';
   payload JSONB;
   headers JSONB := jsonb_build_object('Content-Type', 'application/json');
 BEGIN

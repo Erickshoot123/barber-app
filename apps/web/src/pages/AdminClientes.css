@@ -1,0 +1,222 @@
+/* ── Admin Clients Page ── */
+
+.clientes-shell {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+/* ── Search bar ── */
+.clientes-search-wrap {
+  position: relative;
+}
+
+.clientes-search-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md, 0.5rem);
+  color: var(--color-text, #f0ede8);
+  font-size: var(--text-sm, 0.875rem);
+  outline: none;
+  transition: border-color 0.15s ease;
+  box-sizing: border-box;
+}
+
+.clientes-search-input:focus {
+  border-color: var(--color-gold, #c8a96e);
+}
+
+.clientes-search-input::placeholder {
+  color: var(--color-text-muted, #6b6760);
+}
+
+.clientes-search-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted, #6b6760);
+  pointer-events: none;
+  font-size: 1rem;
+}
+
+/* ── Stats row ── */
+.clientes-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--text-xs, 0.75rem);
+  color: var(--color-text-secondary, #9e9a94);
+}
+
+/* ── Clickable rows ── */
+.clientes-row {
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.clientes-row:hover td {
+  background: rgba(200, 169, 110, 0.04);
+}
+
+/* ── Detail Modal ── */
+.clientes-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+  z-index: 1300;
+  overflow-y: auto;
+  animation: overlay-in 0.18s ease-out;
+}
+
+.clientes-detail-panel {
+  width: min(760px, 100%);
+  background: linear-gradient(145deg, #131211 0%, #0f0e0d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg, 1rem);
+  padding: 1.75rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  animation: panel-in 0.22s ease-out;
+}
+
+.clientes-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.clientes-detail-name {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display, serif);
+  font-size: 1.3rem;
+  color: var(--color-text, #f0ede8);
+}
+
+.clientes-detail-meta {
+  margin: 0;
+  font-size: var(--text-sm, 0.875rem);
+  color: var(--color-text-secondary, #9e9a94);
+}
+
+.clientes-detail-close {
+  background: transparent;
+  border: none;
+  color: var(--color-text-secondary, #9e9a94);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: var(--radius-sm, 0.375rem);
+  transition: color 0.15s ease, background 0.15s ease;
+  flex-shrink: 0;
+}
+
+.clientes-detail-close:hover {
+  color: var(--color-text, #f0ede8);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Stats strip ── */
+.clientes-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.clientes-stat-card {
+  background: rgba(200, 169, 110, 0.06);
+  border: 1px solid rgba(200, 169, 110, 0.15);
+  border-radius: var(--radius-md, 0.5rem);
+  padding: 0.875rem 1rem;
+  text-align: center;
+}
+
+.clientes-stat-card strong {
+  display: block;
+  font-size: 1.35rem;
+  color: var(--color-gold, #c8a96e);
+  font-family: var(--font-display, serif);
+  margin-bottom: 0.2rem;
+}
+
+.clientes-stat-card small {
+  font-size: var(--text-xs, 0.75rem);
+  color: var(--color-text-secondary, #9e9a94);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+/* ── History entries ── */
+.clientes-history-title {
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-gold, #c8a96e);
+  margin: 0 0 0.75rem;
+}
+
+.clientes-history-entry {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-md, 0.5rem);
+  padding: 0.875rem 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.clientes-history-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.clientes-history-service {
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+  color: var(--color-text, #f0ede8);
+  font-size: var(--text-sm, 0.875rem);
+}
+
+.clientes-history-date {
+  margin: 0;
+  font-size: var(--text-xs, 0.75rem);
+  color: var(--color-text-secondary, #9e9a94);
+}
+
+.clientes-history-price {
+  font-weight: 700;
+  color: var(--color-text, #f0ede8);
+  font-size: var(--text-sm, 0.875rem);
+  white-space: nowrap;
+}
+
+.clientes-products-list {
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--radius-sm, 0.375rem);
+  font-size: var(--text-xs, 0.75rem);
+  color: var(--color-text-secondary, #9e9a94);
+  list-style: none;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.clientes-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--color-text-muted, #6b6760);
+  font-size: var(--text-sm, 0.875rem);
+}
