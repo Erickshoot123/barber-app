@@ -43,7 +43,7 @@
 .hamburger {
   display: flex;
   position: absolute;
-  left: var(--space-6);
+  right: var(--space-6);
   top: 50%;
   transform: translateY(-50%);
   flex-direction: column;
@@ -87,7 +87,7 @@
 /* ── Nav Menu (drawer) ── */
 .nav-menu {
   position: fixed;
-  left: 0;
+  right: 0;
   top: 0;
   width: 300px;
   height: 100vh;
@@ -96,14 +96,14 @@
   overflow-y: auto;
   overflow-x: hidden;
   background: #0d0d0d;
-  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
   padding: 5rem 1rem 2rem;
   display: flex;
   flex-direction: column;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateX(-100%);
+  transform: translateX(100%);
   z-index: 1000;
 }
 
@@ -285,7 +285,7 @@
 /* ── Mobile ── */
 @media (max-width: 767px) {
   .hamburger {
-    left: var(--space-4);
+    right: var(--space-4);
   }
 
   .nav-menu {

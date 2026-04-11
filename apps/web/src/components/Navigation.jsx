@@ -98,7 +98,7 @@ export default function Navigation() {
 
           if (reduceMotion) {
             gsap.set(navMenu, {
-              xPercent: isOpen ? 0 : -100,
+              xPercent: isOpen ? 0 : 100,
               autoAlpha: isOpen ? 1 : 0,
               visibility: isOpen ? "visible" : "hidden",
               pointerEvents: isOpen ? "auto" : "none"
@@ -125,13 +125,13 @@ export default function Navigation() {
 
             openTl.fromTo(
               navMenu,
-              { xPercent: -100, autoAlpha: 0 },
+              { xPercent: 100, autoAlpha: 0 },
               { xPercent: 0, autoAlpha: 1, duration: 0.55 }
             );
 
             openTl.fromTo(
               ".nav-link",
-              { x: -18, autoAlpha: 0 },
+              { x: 18, autoAlpha: 0 },
               { x: 0, autoAlpha: 1, duration: 0.35, stagger: { each: 0.06, from: "start" } },
               "-=0.2"
             );
@@ -147,12 +147,12 @@ export default function Navigation() {
 
           closeTl
             .to(".nav-link", {
-              x: -10,
+              x: 10,
               autoAlpha: 0,
               duration: 0.2,
               stagger: { each: 0.03, from: "end" }
             })
-            .to(navMenu, { xPercent: -100, autoAlpha: 0, duration: 0.45 }, "<")
+            .to(navMenu, { xPercent: 100, autoAlpha: 0, duration: 0.45 }, "<")
             .to(backdrop, { autoAlpha: 0, duration: 0.25 }, "<")
             .set([navMenu, backdrop], {
               visibility: "hidden",
