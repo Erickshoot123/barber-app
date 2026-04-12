@@ -181,11 +181,10 @@ export default function Navigation() {
 
         <button
           type="button"
-          className={`hamburger ${isOpen ? "active" : ""}`}
+          className="hamburger"
           onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-label="Open menu"
           aria-expanded={isOpen}
-          style={{ position: "relative" }}
         >
           <span />
           <span />
@@ -198,6 +197,15 @@ export default function Navigation() {
         </button>
 
         <nav ref={navMenuRef} className={`nav-menu ${isOpen ? "active" : ""}`}>
+          <button
+            type="button"
+            className="nav-menu-close"
+            onClick={handleMenuClose}
+            aria-label="Close menu"
+          >
+            <span aria-hidden="true">&#x2715;</span>
+          </button>
+
           {isAuthenticated ? (
             <div className="nav-role-badge">
               <div className="nav-role-avatar">
